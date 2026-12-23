@@ -5,6 +5,9 @@
   "description": "Open study guide, notes and cheat sheet for Microsoft exam AI-103, Developing AI Apps and Agents on Azure.",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "assets": "node tools/build-assets.mjs",
     "guide": "node tools/build-guide.mjs",
@@ -19,11 +22,11 @@
     "cheatsheet": "node tools/build-cheatsheet.mjs"
   },
   "devDependencies": {
-    "@fluentui/svg-icons": "^1.1.337",
-    "@fontsource/barlow-condensed": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "puppeteer": "^24.0.0"
+    "@fluentui/svg-icons": "^1.1.348",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "puppeteer": "^26.3.0"
   },
   "repository": {
     "type": "git",

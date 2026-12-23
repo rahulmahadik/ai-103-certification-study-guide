@@ -66,9 +66,13 @@ try {
         const el = document.getElementById(id);
         if (!el) return null;
         const last = el.lastElementChild;
+        // The footer is pinned down with an auto margin, which would always
+        // read as a full board. Drop the margin while measuring.
+        if (last) last.style.marginTop = '0';
         const used = last
           ? last.getBoundingClientRect().bottom - el.getBoundingClientRect().top
           : 0;
+        if (last) last.style.marginTop = '';
         return Math.round(used - el.clientHeight);
       }, sheet.id);
 
