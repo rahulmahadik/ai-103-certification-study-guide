@@ -51,6 +51,7 @@ for (const file of sectionFiles) {
   }
 
   const keys = { A: 0, B: 0, C: 0, D: 0 };
+  let keyLongest = 0;
 
   for (const [i, item] of data.items.entries()) {
     itemCount++;
@@ -72,7 +73,7 @@ for (const file of sectionFiles) {
     if (!/^https:\/\/learn\.microsoft\.com\//.test(item.learnUrl || '')) {
       problems.push(`${where}: learnUrl must be https://learn.microsoft.com/...`);
     }
-    if (/learn\.microsoft\.com\/.*(search|blog)/i.test(item.learnUrl || '')) {
+    if (/learn\.microsoft\.com\/([a-z-]+\/)?(search\/?(\?|$)|.*blog)/i.test(item.learnUrl || '')) {
       problems.push(`${where}: learnUrl looks like search/blog, not a docs page`);
     }
     if (!item.stem || item.stem.length < 40) {
@@ -110,6 +111,35 @@ for (const file of sectionFiles) {
     if (!item.concept || item.concept.length < 40) {
       problems.push(`${where}: need concept explanation (≥40 chars) after the short why`);
     }
+  }
+
+  // The same scenario with the nouns swapped teaches nothing new.
+  const wordSets = data.items.map(
+    (it) => new Set((it.stem || '').toLowerCase().match(/[a-z0-9]+/g) || [])
+  );
+  for (let a = 0; a < wordSets.length; a++) {
+    for (let b = a + 1; b < wordSets.length; b++) {
+      const shared = [...wordSets[a]].filter((w) => wordSets[b].has(w)).length;
+      const overlap = shared / (wordSets[a].size + wordSets[b].size - shared || 1);
+      if (overlap > 0.5) {
+        problems.push(
+          `${label}: ${data.items[a].id} and ${data.items[b].id} are near-duplicates ` +
+            `(${Math.round(overlap * 100)}% shared words)`
+        );
+      }
+    }
+  }
+
+  // A correct answer that is usually the longest option gives itself away.
+  for (const it of data.items) {
+    const len = (o) => (o.text || '').length;
+    const key = (it.options || []).find((o) => o.id === it.answer);
+    if (key && it.options.every((o) => o === key || len(o) < len(key))) keyLongest++;
+  }
+  if (data.items.length >= 5 && keyLongest / data.items.length > 0.5) {
+    problems.push(
+      `${label}: the correct answer is the longest option in ${keyLongest} of ${data.items.length} items`
+    );
   }
 
   if (data.items.length >= 5) {

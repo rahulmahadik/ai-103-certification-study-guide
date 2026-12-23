@@ -758,7 +758,7 @@ writeFileSync(
   <div class="practice-panel">
   <p class="eyebrow" style="margin:0 0 .4rem;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Exam AI-103</p>
   <h1 style="margin:0 0 .6rem;font-family:'Barlow Condensed','Inter',sans-serif;font-weight:800;font-size:2.4rem;letter-spacing:-.02em;color:var(--ink)">Practice</h1>
-  <p style="margin:0 0 1.4rem;font-size:1.05rem;color:var(--body);max-width:40rem">One question at a time with <strong>Previous / Next / Submit</strong> — every official outline concept has practice items (extra questions on high-weight topics like RAG, agents, safety, and retrieval), grouped by skill area, static on GitHub Pages, <strong>no sign-in</strong>. Submit is always available. After submit, review shows a short why for the correct answer, then the concept. Not dumps, not the real exam, not a Microsoft scaled score of 700.</p>
+  <p style="margin:0 0 1.4rem;font-size:1.05rem;color:var(--body);max-width:40rem">One question at a time with <strong>Previous / Next / Submit</strong> — every official outline concept has practice items (at least two each, testing different things), grouped by skill area, static on GitHub Pages, <strong>no sign-in</strong>. Submit is always available. After submit, review shows a short why for the correct answer, then the concept. Not dumps, not the real exam, not a Microsoft scaled score of 700.</p>
 
   <div style="background:var(--wash);border:1px solid var(--hair);padding:1rem 1.15rem;margin:0 0 1.5rem;border-radius:8px">
     <p style="margin:0 0 .45rem;font-weight:600;color:var(--ink)">Official practice (separate)</p>

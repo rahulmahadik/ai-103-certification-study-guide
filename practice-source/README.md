@@ -12,7 +12,8 @@ Repo rule: `CONTRIBUTING.md` — no real or recalled exam questions.
 4. Explanation for the **correct** option and **each** distractor.
 5. Correct answer: short `why` (why this option wins) plus a separate `concept` field (teach the outline bullet).
 6. `origin` is always `"original"`. Never paraphrase a third-party bank.
-7. Leave a section as **Coming** until a second reader can answer from the Learn page with explanations hidden.
+7. Write in the exam's style: a short scenario, "You need to…", then one direct question. Keep the options similar in length.
+8. Leave a section as **Coming** until a second reader can answer from the Learn page with explanations hidden.
 
 ## Layout
 
@@ -26,7 +27,7 @@ Repo rule: `CONTRIBUTING.md` — no real or recalled exam questions.
 ## Modes (player)
 
 - **One at a time:** Previous / Next / Submit — never dump the whole section on one page. Submit is always visible.
-- **Coverage:** at least two original items per official outline bullet; high-weight concepts (RAG, agents, safety, retrieval, deployment, speech, Content Understanding) get a third.
+- **Coverage:** at least two original items per official outline bullet, and each one tests a different fact or decision. Never add a second item by swapping the nouns in the first.
 - **Study (default):** untimed.
 - **Pace:** optional timer ≈ 2 minutes × item count (pacing guide only — not an official per-question allotment).
 - **Review:** one item at a time; correct answer shows short why first, then **About this concept**, plus each distractor why and the Learn link.

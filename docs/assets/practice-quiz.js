@@ -321,6 +321,13 @@
       card.appendChild(box);
     }
 
+    if (item.bullet) {
+      card.appendChild(
+        el('p', { className: 'pq-concept-label', text: 'Exam objective' })
+      );
+      card.appendChild(el('p', { className: 'pq-concept', text: item.bullet }));
+    }
+
     if (item.learnUrl) {
       card.appendChild(
         el('p', { className: 'pq-learn' }, [
