@@ -25,6 +25,7 @@ for (const area of outline.skillAreas) {
 
 const sectionFiles = readdirSync(join(SRC, 'sections')).filter((f) => f.endsWith('.json'));
 let itemCount = 0;
+const perBullet = new Map();
 
 for (const file of sectionFiles) {
   const path = join(SRC, 'sections', file);
@@ -55,6 +56,7 @@ for (const file of sectionFiles) {
 
   for (const [i, item] of data.items.entries()) {
     itemCount++;
+    perBullet.set(item.bullet, (perBullet.get(item.bullet) || 0) + 1);
     const id = item.id || `#${i}`;
     const where = `${label} ${id}`;
 
@@ -152,6 +154,18 @@ for (const file of sectionFiles) {
   }
 }
 
+// Every objective needs two items, and complex ones need the number in coverage.json.
+const coverage = JSON.parse(readFileSync(join(SRC, 'coverage.json'), 'utf8'));
+const bullets = outline.skillAreas.flatMap((a) => a.subsections.flatMap((s) => s.bullets));
+for (const b of Object.keys(coverage.objectives)) {
+  if (!bullets.includes(b)) problems.push(`coverage.json: not an outline objective: ${b}`);
+}
+for (const b of bullets) {
+  const need = coverage.objectives[b] || coverage.default;
+  const have = perBullet.get(b) || 0;
+  if (have < need) problems.push(`objective has ${have} item(s), needs ${need}: ${b}`);
+}
+
 if (problems.length) {
   console.error(`${problems.length} practice problem(s):`);
   for (const p of problems) console.error('  ' + p);
@@ -159,5 +173,5 @@ if (problems.length) {
 }
 
 console.log(
-  `practice: outline ${outline.outlineAsOf}; ${sectionFiles.length} sections; ${itemCount} item(s); all gates passed`
+  `practice: outline ${outline.outlineAsOf}; ${sectionFiles.length} sections; ${itemCount} item(s); ${bullets.length} objectives covered; all gates passed`
 );

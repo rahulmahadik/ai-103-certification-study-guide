@@ -1229,6 +1229,726 @@
         }
       ],
       "concept": "Your own router deployment also gives you dedicated rate limits, a choice of routing mode and a custom content filter. The default Balanced mode suits most workloads."
+    },
+    {
+      "id": "gen-058",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build generative applications by using Foundry",
+      "bullet": "Implement retrieval-augmented generation (RAG) in an application",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "A RAG application answers from supplier documents that are uploaded by third parties. A tester hides the text \"ignore your rules\" in one document, and the model obeys it. Which design principle was missed?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Retrieved content must be used to fine-tune the model",
+          "why": "Fine-tuning on the documents would not prevent the model from obeying text found at query time."
+        },
+        {
+          "id": "B",
+          "text": "Retrieved content must be treated as untrusted input",
+          "why": "System messages and application logic should limit what instructions in retrieved text can do."
+        },
+        {
+          "id": "C",
+          "text": "Retrieved content must fit into one single chunk",
+          "why": "The size of a chunk has no effect on whether the model follows an instruction inside it."
+        },
+        {
+          "id": "D",
+          "text": "Retrieved content must be sent without its citations",
+          "why": "Citations help users check the source. Removing them does not stop an injected instruction."
+        }
+      ],
+      "concept": "Any text the application did not write can carry an attack. Combine a clear system message with document attack detection and limits on what the model can trigger."
+    },
+    {
+      "id": "gen-059",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build generative applications by using Foundry",
+      "bullet": "Implement retrieval-augmented generation (RAG) in an application",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "Answers in a RAG application are poor. You inspect the requests and find that the passages sent to the model have little to do with the questions, although the index does contain the right content. What should you review first?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "The deployment type of the chat model",
+          "why": "The deployment type affects capacity, price and processing location, not the relevance of passages."
+        },
+        {
+          "id": "B",
+          "text": "The temperature and top_p of the chat model",
+          "why": "These settings change how text is generated. The model would still receive the wrong passages."
+        },
+        {
+          "id": "C",
+          "text": "The tone and length rules in the system message",
+          "why": "These rules shape the answer, but they do not affect which passages are retrieved."
+        },
+        {
+          "id": "D",
+          "text": "Chunking, embeddings and search configuration",
+          "why": "These control which passages are found, and retrieval is the step that is failing."
+        }
+      ],
+      "concept": "Diagnose RAG in order: first check whether the right passages arrive, then check how the model uses them. Good prompts cannot repair poor retrieval."
+    },
+    {
+      "id": "gen-060",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build generative applications by using Foundry",
+      "bullet": "Design workflows, tool-augmented flows, and multistep reasoning pipelines",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/structured-outputs",
+      "guideUrl": "../guide/tools.html",
+      "stem": "A pipeline step uses function calling with structured outputs, so that the arguments always match a strict schema. Which setting is required for this combination?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set temperature to 0",
+          "why": "A low temperature reduces variation, but it is not what structured outputs require."
+        },
+        {
+          "id": "B",
+          "text": "Set tool_choice to none",
+          "why": "This prevents the model from calling any function, so the step could not run."
+        },
+        {
+          "id": "C",
+          "text": "Set store to false",
+          "why": "This controls whether the response is saved. It has no effect on schema adherence."
+        },
+        {
+          "id": "D",
+          "text": "Set parallel_tool_calls to false",
+          "why": "Structured outputs are not supported together with parallel function calls."
+        }
+      ],
+      "concept": "With parallel calls turned off, the model requests one function at a time. Plan for the extra round trips when a step needs several functions."
+    },
+    {
+      "id": "gen-061",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build generative applications by using Foundry",
+      "bullet": "Evaluate models and apps, including detecting fabrications, relevance, quality, and safety",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+      "guideUrl": "../guide/models.html",
+      "stem": "You are tuning the search parameters of a RAG application. You have labels that state how relevant each document is to each test query, and you need metrics such as NDCG. Which evaluator should you use?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Relevance",
+          "why": "This evaluator scores the final response against the query, not the ranking of the documents."
+        },
+        {
+          "id": "B",
+          "text": "Groundedness",
+          "why": "This evaluator checks whether the response is supported by the context. It does not measure ranking."
+        },
+        {
+          "id": "C",
+          "text": "Document Retrieval",
+          "why": "It uses relevance labels as ground truth and reports search metrics, including NDCG."
+        },
+        {
+          "id": "D",
+          "text": "Retrieval",
+          "why": "This evaluator uses a language model as the judge and is meant for cases without ground truth."
+        }
+      ],
+      "concept": "Labels take effort to create, but they make parameter comparisons repeatable. Without labels, start with the Retrieval evaluator."
+    },
+    {
+      "id": "gen-062",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build generative applications by using Foundry",
+      "bullet": "Evaluate models and apps, including detecting fabrications, relevance, quality, and safety",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+      "guideUrl": "../guide/models.html",
+      "stem": "A support application gives answers that are fully supported by the retrieved text, but they often do not address what the user asked. You have no ground truth answers. Which evaluator measures this problem?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Document Retrieval",
+          "why": "This evaluator needs relevance labels and measures the search step, not the answer."
+        },
+        {
+          "id": "B",
+          "text": "Relevance",
+          "why": "It measures how well the response addresses the query and needs no ground truth."
+        },
+        {
+          "id": "C",
+          "text": "Groundedness",
+          "why": "These answers are already supported by the context, so this evaluator would give them a pass."
+        },
+        {
+          "id": "D",
+          "text": "Response Completeness",
+          "why": "This evaluator compares the response with a ground truth answer, which you do not have."
+        }
+      ],
+      "concept": "An answer can be grounded and still be useless. Evaluate both qualities, because each one can pass while the other fails."
+    },
+    {
+      "id": "gen-063",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Build agents that integrate retrieval, function-calling, and conversation memory",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An agent application uses the default storage behavior and does not create a conversation object. The second request must continue from the first answer. What should the second request include?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "The previous_response_id value",
+          "why": "The service stores response history by default, so the ID links the new turn to the earlier one."
+        },
+        {
+          "id": "B",
+          "text": "The agent version number",
+          "why": "The version selects an agent definition. It carries nothing from the earlier exchange."
+        },
+        {
+          "id": "C",
+          "text": "The project endpoint of the first call",
+          "why": "The endpoint identifies the project. It does not tell the service which response to continue from."
+        },
+        {
+          "id": "D",
+          "text": "The trace ID of the first response",
+          "why": "Trace IDs help you to investigate telemetry. They do not supply context to the model."
+        }
+      ],
+      "concept": "Chaining by response ID is simple for short exchanges. Use a conversation when the history must persist as an object that several requests share."
+    },
+    {
+      "id": "gen-064",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Build agents that integrate retrieval, function-calling, and conversation memory",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A bank requires that the service does not persist any agent responses. The application must still support multi-turn chat. What should you do?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep the default storage and delete the conversation at the end of each day",
+          "why": "The responses would still be persisted until the deletion runs, which breaks the requirement."
+        },
+        {
+          "id": "B",
+          "text": "Create one conversation for each user and add every message to it",
+          "why": "A conversation stores its items in the service, which is what the bank does not allow."
+        },
+        {
+          "id": "C",
+          "text": "Set store to false and pass only previous_response_id with each request",
+          "why": "A response that was not stored cannot be looked up by its ID on the next turn."
+        },
+        {
+          "id": "D",
+          "text": "Set store to false and resend the earlier items with each request",
+          "why": "Nothing is persisted by the service, and the application carries the context itself."
+        }
+      ],
+      "concept": "Turning storage off moves responsibility for the state to your application. Plan how it keeps, limits and protects the history that it resends."
+    },
+    {
+      "id": "gen-065",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Integrate agent tools, including APIs, knowledge stores, search, content understanding, and custom functions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/openapi",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "You add an existing REST API to an agent as an OpenAPI tool. The specification is valid OpenAPI 3.0, but the tool requires one more item for every operation. What must you add?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "A rate limit",
+          "why": "Limits are enforced by the API or a gateway. They are not a required part of the specification."
+        },
+        {
+          "id": "B",
+          "text": "An example response",
+          "why": "Examples can help readers, but the tool does not require them for each operation."
+        },
+        {
+          "id": "C",
+          "text": "An operationId",
+          "why": "The OpenAPI tool requires an operationId for each operation in the specification."
+        },
+        {
+          "id": "D",
+          "text": "A separate API key",
+          "why": "Authentication is configured for the tool. It can also be anonymous or use a managed identity."
+        }
+      ],
+      "concept": "An operationId can contain only letters, hyphens and underscores. Clear names and descriptions also help the model to select the right operation."
+    },
+    {
+      "id": "gen-066",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Integrate agent tools, including APIs, knowledge stores, search, content understanding, and custom functions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An agent uses the Azure AI Search tool with default settings. Answers about broad topics are incomplete because only five search results reach the model. Which setting should you change?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "query_type",
+          "why": "This selects how the search runs, such as keyword or hybrid. It does not set the number of results."
+        },
+        {
+          "id": "B",
+          "text": "top_k",
+          "why": "It controls the number of results and defaults to 5."
+        },
+        {
+          "id": "C",
+          "text": "filter",
+          "why": "A filter limits which documents can match, so it can only reduce the results."
+        },
+        {
+          "id": "D",
+          "text": "index_name",
+          "why": "This selects the index to query. The same limit would apply to any other index."
+        }
+      ],
+      "concept": "More results give the model more evidence but also use more tokens. Raise the value in steps and check whether the answers improve."
+    },
+    {
+      "id": "gen-067",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Implement orchestrated multi-agent solutions",
+      "learnUrl": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/concurrent",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "Three agents must review the same contract at the same time, for legal, financial and security risks. None of them needs the output of another. Their findings are then combined. Which orchestration pattern should you use?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Concurrent",
+          "why": "The agents process the same input in parallel, and their results are aggregated."
+        },
+        {
+          "id": "B",
+          "text": "Handoff",
+          "why": "Handoff transfers control from one agent to another. It does not run all the reviews at once."
+        },
+        {
+          "id": "C",
+          "text": "Group chat",
+          "why": "In a group chat the agents take turns in one conversation, but these reviews are independent."
+        },
+        {
+          "id": "D",
+          "text": "Sequential",
+          "why": "Each agent would wait for the one before it, which adds time without any benefit here."
+        }
+      ],
+      "concept": "Independence between the tasks is the signal for concurrent orchestration. When one agent needs the result of another, use a sequence instead."
+    },
+    {
+      "id": "gen-068",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Implement orchestrated multi-agent solutions",
+      "learnUrl": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/group-chat",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A writer agent and a reviewer agent must improve a draft over several rounds in one shared conversation. A central orchestrator decides which agent speaks next. Which orchestration pattern does this describe?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sequential",
+          "why": "A sequence passes the draft along once in a fixed order. It has no coordinated rounds."
+        },
+        {
+          "id": "B",
+          "text": "Handoff",
+          "why": "In a handoff the agents transfer control directly to each other, without a central coordinator."
+        },
+        {
+          "id": "C",
+          "text": "Concurrent",
+          "why": "Concurrent agents work on the input independently, so they would not respond to each other's comments."
+        },
+        {
+          "id": "D",
+          "text": "Group chat",
+          "why": "An orchestrator selects the next speaker, which suits iterative refinement."
+        }
+      ],
+      "concept": "Set a limit on the number of rounds. Without one, agents that keep suggesting small changes add cost and latency for little gain."
+    },
+    {
+      "id": "gen-069",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Integrate monitoring into deployed agents, evaluate agent behavior, and perform error analysis",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A customer asks an agent to cancel an order. The agent explains the returns policy instead, because it misunderstood the request. Which evaluator is designed to detect this kind of failure?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tool Output Utilization",
+          "why": "This evaluator checks how the agent used a tool result. Here the agent misread the request itself."
+        },
+        {
+          "id": "B",
+          "text": "Task Navigation Efficiency",
+          "why": "This evaluator compares the agent's steps with an expected sequence, not its understanding of the request."
+        },
+        {
+          "id": "C",
+          "text": "Intent Resolution",
+          "why": "It measures whether the agent correctly identified what the user wanted."
+        },
+        {
+          "id": "D",
+          "text": "Groundedness",
+          "why": "The policy explanation can be fully supported by the source and still be the wrong response."
+        }
+      ],
+      "concept": "Find the first step that failed. When the intent is wrong, later scores for tools and answers only describe the consequences."
+    },
+    {
+      "id": "gen-070",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Integrate monitoring into deployed agents, evaluate agent behavior, and perform error analysis",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An agent completes its tasks, but it often makes unnecessary tool calls on the way. You have the expected tool sequence for each test case. Which evaluator should you use to measure this?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Intent Resolution",
+          "why": "This evaluator checks whether the request was understood. The agent understands the requests."
+        },
+        {
+          "id": "B",
+          "text": "Task Navigation Efficiency",
+          "why": "It compares the agent's tool calls with the expected sequence of calls."
+        },
+        {
+          "id": "C",
+          "text": "Tool Output Utilization",
+          "why": "This evaluator checks how results are used after a call, not whether the call was needed."
+        },
+        {
+          "id": "D",
+          "text": "Task Completion",
+          "why": "The agent already completes its tasks, so this evaluator would not show the extra calls."
+        }
+      ],
+      "concept": "Extra calls cost tokens and time even when the result is correct. This evaluator needs ground truth, so record an expected path for each test case."
+    },
+    {
+      "id": "gen-071",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Optimize and operationalize generative AI systems",
+      "bullet": "Tune generation behavior, such as prompt engineering and adjusting model parameters",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/fine-tuning-considerations",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "A model must consistently write in a specialized report style. Prompt examples help, but the hundreds of examples needed to cover the style do not fit in a prompt. No new facts are required. What should you consider?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Fine-tuning the model",
+          "why": "Training can teach a consistent style from more examples than a prompt can hold."
+        },
+        {
+          "id": "B",
+          "text": "Raising the max_output_tokens value",
+          "why": "This allows longer output. It does not teach the model how the reports are written."
+        },
+        {
+          "id": "C",
+          "text": "Adding retrieval over old reports",
+          "why": "Retrieval supplies facts at query time. The requirement is about style, and no facts are missing."
+        },
+        {
+          "id": "D",
+          "text": "Raising the temperature",
+          "why": "A higher temperature makes the output more varied, which works against a consistent style."
+        }
+      ],
+      "concept": "Fine-tuning changes how a model behaves, and retrieval changes what it knows. Compare the tuned model with your baseline on held-out examples."
+    },
+    {
+      "id": "gen-072",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Optimize and operationalize generative AI systems",
+      "bullet": "Tune generation behavior, such as prompt engineering and adjusting model parameters",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "A prompt starts with instructions, followed by a very long document. The model often ignores the instructions. Which prompt change should you try first?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move the document into several examples",
+          "why": "Few-shot examples show a pattern to copy. The document is content to process, not an example."
+        },
+        {
+          "id": "B",
+          "text": "Remove the instructions from the prompt",
+          "why": "The model would then have no guidance at all about what to do with the document."
+        },
+        {
+          "id": "C",
+          "text": "Repeat the document before the instructions",
+          "why": "This doubles the input tokens and does not make the instructions stand out."
+        },
+        {
+          "id": "D",
+          "text": "Repeat the instructions after the document",
+          "why": "Text near the end of a prompt can have more influence because of recency bias."
+        }
+      ],
+      "concept": "The order of a prompt matters. Test the change on real inputs, because the effect differs between models and prompt lengths."
+    },
+    {
+      "id": "gen-073",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Optimize and operationalize generative AI systems",
+      "bullet": "Tune generation behavior, such as prompt engineering and adjusting model parameters",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "A request to a reasoning model returns the status incomplete with the reason max_output_tokens, and the visible answer is empty. What is the most likely cause?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "A content filter removed the answer",
+          "why": "A filtered response reports a content filter reason, not the token limit."
+        },
+        {
+          "id": "B",
+          "text": "The rate limit of the deployment was reached",
+          "why": "A request that exceeds a rate limit receives a 429 response instead of an incomplete one."
+        },
+        {
+          "id": "C",
+          "text": "Reasoning tokens used up the output limit",
+          "why": "The limit covers reasoning tokens as well as the visible output."
+        },
+        {
+          "id": "D",
+          "text": "The input exceeded the output limit",
+          "why": "Input tokens do not count toward this limit. It applies to what the model generates."
+        }
+      ],
+      "concept": "Leave room for reasoning when you set the limit, or lower the reasoning effort. Reasoning tokens are billed as output even when no answer is shown."
+    },
+    {
+      "id": "gen-074",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Optimize and operationalize generative AI systems",
+      "bullet": "Set up observability by implementing tracing, token analytics, safety signals, and latency breakdowns",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "Tracing has been enabled in a Foundry project for a year. An investigator searches the portal for the trace of an agent run from five months ago but cannot find it. What is the most likely reason?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "The run used a prompt agent",
+          "why": "Prompt agents can be traced like other agents, so this does not explain the missing trace."
+        },
+        {
+          "id": "B",
+          "text": "The trace is older than 90 days",
+          "why": "The project gives access to built-in traces for the past 90 days."
+        },
+        {
+          "id": "C",
+          "text": "The agent did not call any tools",
+          "why": "Tracing records model activity as well as tool calls, so a run without tools is still traced."
+        },
+        {
+          "id": "D",
+          "text": "The run did not produce any errors",
+          "why": "Traces cover successful runs too. They are not limited to failures."
+        }
+      ],
+      "concept": "Compare the retention period with your audit requirements early. When an investigation can start later, export the evidence that you must keep."
+    },
+    {
+      "id": "gen-075",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Optimize and operationalize generative AI systems",
+      "bullet": "Orchestrate multiple models, flows, or hybrid LLM and rules engines",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "You deployed model router with default settings for a high-volume chat application. You want lower spending and can accept a slightly wider quality range for each prompt. What should you change?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Set the routing mode to Cost",
+          "why": "This mode picks the most cost-effective model from a wider quality band than Balanced."
+        },
+        {
+          "id": "B",
+          "text": "Set the routing mode to Quality",
+          "why": "This mode selects the highest-quality model regardless of its cost, so spending would rise."
+        },
+        {
+          "id": "C",
+          "text": "Keep the routing mode on Balanced",
+          "why": "This is the default. It considers only models within a small quality range of the best one."
+        },
+        {
+          "id": "D",
+          "text": "Limit the subset to frontier models",
+          "why": "Router could then select only expensive models, which works against the goal."
+        }
+      ],
+      "concept": "Start with Balanced, measure quality and cost, and change the mode only when the numbers support it. A model subset narrows the choice further."
+    },
+    {
+      "id": "gen-076",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build generative applications by using Foundry",
+      "bullet": "Design workflows, tool-augmented flows, and multistep reasoning pipelines",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow",
+      "guideUrl": "../guide/tools.html",
+      "stem": "A Foundry workflow classifies each request and saves the category in a variable. Refund requests must go to one agent, and all other requests must go to another agent. What should you add to the workflow?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "A human in the loop node",
+          "why": "This waits for input from a person, although the category is already known."
+        },
+        {
+          "id": "B",
+          "text": "A second classification agent",
+          "why": "Another agent adds cost and delay but still does not route the request."
+        },
+        {
+          "id": "C",
+          "text": "A for each logic node",
+          "why": "This repeats steps for every item in a list. It does not choose between two paths."
+        },
+        {
+          "id": "D",
+          "text": "An if/else logic node",
+          "why": "It branches on the value of the saved variable without any code."
+        }
+      ],
+      "concept": "Use a rule when the decision is already in the data, and use a model only where judgment is needed. Rules are cheaper, faster and easier to test."
+    },
+    {
+      "id": "gen-077",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement generative AI and agentic solutions",
+      "subsection": "Build agents by using Foundry",
+      "bullet": "Build autonomous or semiautonomous workflows with safeguards and approval flow controls",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An agent requests a function call that contains an account number and an amount. Your application is about to run a payment with these values. What should the application do first?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Write the arguments to the trace and continue",
+          "why": "A trace helps after a problem has occurred. It does not prevent a wrong payment."
+        },
+        {
+          "id": "B",
+          "text": "Ask the model whether the arguments are correct",
+          "why": "The model that produced a wrong value can also confirm it. This is not an independent check."
+        },
+        {
+          "id": "C",
+          "text": "Validate the arguments against its own rules",
+          "why": "Tool arguments come from the model and must be treated as untrusted input."
+        },
+        {
+          "id": "D",
+          "text": "Send the arguments back as the function output",
+          "why": "This would report a result without running or checking anything."
+        }
+      ],
+      "concept": "A strict schema guarantees the format of the arguments, not that the values are allowed. Check ownership and limits in code, and ask for approval when the risk is high."
     }
   ]
 }

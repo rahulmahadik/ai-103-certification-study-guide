@@ -1157,6 +1157,222 @@
         }
       ],
       "concept": "The two provenance signals complement each other. Signed metadata can be inspected but can be stripped from the file, while a watermark can remain after the metadata is gone."
+    },
+    {
+      "id": "cv-053",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement computer vision solutions",
+      "subsection": "Design and implement multimodal understanding workflows",
+      "bullet": "Build a solution that analyzes visual context by using multimodal models",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision",
+      "guideUrl": "../guide/computer-vision.html",
+      "stem": "An application sends all photos of a vehicle to a vision-enabled chat model in one request. Requests with 14 photos fail, and requests with 8 photos succeed. What should you do?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lower the temperature of the request",
+          "why": "Temperature affects how the answer is generated. It does not change the image limit."
+        },
+        {
+          "id": "B",
+          "text": "Convert the photos to grayscale before sending them",
+          "why": "The number of images is what exceeds the limit. Their color does not matter."
+        },
+        {
+          "id": "C",
+          "text": "Send no more than 10 photos in each request",
+          "why": "A chat request accepts a maximum of 10 images."
+        },
+        {
+          "id": "D",
+          "text": "Set the detail parameter to low for each photo",
+          "why": "This reduces the tokens for each image, but 14 images are still too many for one request."
+        }
+      ],
+      "concept": "When a case needs more images, split them into groups, ask for findings on each group, and combine the findings in a final text request."
+    },
+    {
+      "id": "cv-054",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement computer vision solutions",
+      "subsection": "Design and implement multimodal understanding workflows",
+      "bullet": "Implement visual understanding by configuring Azure Content Understanding in Foundry Tools to extract visual characteristics",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+      "guideUrl": "../guide/computer-vision.html",
+      "stem": "You need descriptions of product photos so that a RAG application can search them. You want to use Content Understanding without defining a custom schema. Which analyzer should you choose?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "prebuilt-documentSearch",
+          "why": "This analyzer prepares documents for search. The input here consists of photos."
+        },
+        {
+          "id": "B",
+          "text": "prebuilt-imageSearch",
+          "why": "It generates descriptions and insights for images that are optimized for RAG."
+        },
+        {
+          "id": "C",
+          "text": "prebuilt-invoice",
+          "why": "This analyzer extracts invoice fields. It does not describe product photos."
+        },
+        {
+          "id": "D",
+          "text": "prebuilt-read",
+          "why": "This analyzer extracts text. It does not describe what a photo shows."
+        }
+      ],
+      "concept": "Start with the prebuilt search analyzer for the content type. Build a custom analyzer when you need specific fields rather than a general description."
+    },
+    {
+      "id": "cv-055",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement computer vision solutions",
+      "subsection": "Design and implement multimodal understanding workflows",
+      "bullet": "Implement video analysis workflows to process and interpret video segments",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview",
+      "guideUrl": "../guide/computer-vision.html",
+      "stem": "A Content Understanding video analyzer misses a warning light that flashes for a fifth of a second. The light is clearly visible when a person watches the video. What is the most likely reason?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "The analyzer samples about one frame per second",
+          "why": "An event that is much shorter than one second can fall between two sampled frames."
+        },
+        {
+          "id": "B",
+          "text": "The analyzer processes only the first segment of a video",
+          "why": "Segmentation covers the video. It is not limited to the first part."
+        },
+        {
+          "id": "C",
+          "text": "The analyzer cannot process video that contains bright light",
+          "why": "There is no such restriction. The length of the event is the problem."
+        },
+        {
+          "id": "D",
+          "text": "The analyzer reads only the audio track of a video",
+          "why": "The analyzer uses visual content as well as speech, so this does not explain the miss."
+        }
+      ],
+      "concept": "Sampled frames are also resized to 512 by 512 pixels, so small details can be lost as well. Use a specialized method for very brief or very small events."
+    },
+    {
+      "id": "cv-056",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement computer vision solutions",
+      "subsection": "Design and implement multimodal understanding workflows",
+      "bullet": "Implement video analysis workflows to process and interpret video segments",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview",
+      "guideUrl": "../guide/computer-vision.html",
+      "stem": "A training portal needs the spoken words of each video with their start and end times, so that a web player can show them as captions. Which part of the Content Understanding video output should you use?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "The content categories",
+          "why": "Categories label the segments that you define. They hold no spoken words."
+        },
+        {
+          "id": "B",
+          "text": "The key frames",
+          "why": "Key frames are still images from the video. They do not contain the spoken words."
+        },
+        {
+          "id": "C",
+          "text": "The segment description",
+          "why": "This describes in prose what happens in a segment. It is not a timed record of the speech."
+        },
+        {
+          "id": "D",
+          "text": "The transcript",
+          "why": "Transcripts are returned in WEBVTT format, which contains the time of each phrase."
+        }
+      ],
+      "concept": "One analysis returns several outputs. Use the transcript for captions, key frames for thumbnails, and descriptions for search and summaries."
+    },
+    {
+      "id": "cv-057",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement computer vision solutions",
+      "subsection": "Design and implement multimodal understanding workflows",
+      "bullet": "Implement solutions that identify objects, components, or regions within images or video",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis",
+      "guideUrl": "../guide/computer-vision.html",
+      "stem": "A store wants to know where people are standing in still photos. The application needs a bounding box and a confidence score for each person, but no identities. Which Image Analysis 4.0 feature should you use?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tags",
+          "why": "Tags name what an image contains, but they do not give a position for each person."
+        },
+        {
+          "id": "B",
+          "text": "Caption",
+          "why": "A caption describes the whole image in a sentence and does not locate individual people."
+        },
+        {
+          "id": "C",
+          "text": "People",
+          "why": "This feature returns the bounding box and the confidence score of each detected person."
+        },
+        {
+          "id": "D",
+          "text": "Smart crop",
+          "why": "This feature returns an area of interest for a given aspect ratio, not one box for each person."
+        }
+      ],
+      "concept": "Detecting that a person is present is different from identifying who it is. Choose the feature that returns the least personal information you need."
+    },
+    {
+      "id": "cv-058",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement computer vision solutions",
+      "subsection": "Design and implement multimodal understanding workflows",
+      "bullet": "Implement solutions that identify objects, components, or regions within images or video",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis",
+      "guideUrl": "../guide/computer-vision.html",
+      "stem": "A news site creates square thumbnails from wide photos. The important region of each photo must stay visible, and the application needs the coordinates of that region. Which Image Analysis feature should you use?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Object detection",
+          "why": "This returns a box for each object, so you would still have to work out a suitable square area."
+        },
+        {
+          "id": "B",
+          "text": "Smart crop",
+          "why": "It returns the area of interest that matches a specified aspect ratio."
+        },
+        {
+          "id": "C",
+          "text": "Read text",
+          "why": "This returns the text in a photo. Many news photos contain no text at all."
+        },
+        {
+          "id": "D",
+          "text": "Dense captions",
+          "why": "These describe several regions in words. They are not fitted to a target aspect ratio."
+        }
+      ],
+      "concept": "The service returns coordinates, and your application performs the crop. This keeps the original photo unchanged for other layouts."
     }
   ]
 }

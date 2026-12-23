@@ -222,6 +222,20 @@ a:hover { color: var(--accent); }
 .pq-explain p { margin: 0; }
 .pq-learn { margin: .65rem 0 0; font-size: .92rem; }
 .pq-section-table td a { font-weight: 600; }
+.pq-cov-lead { margin: 0 0 .9rem; color: var(--body); }
+.pq-cov-note { margin: 0 0 1rem; font-size: .95rem; color: var(--dim); }
+.pq-cov { border: 1px solid var(--hair); border-radius: 8px; margin: 0 0 .5rem; padding: 0 1rem; }
+.pq-cov summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--ink); }
+.pq-cov summary b { float: right; margin-left: 1rem; color: var(--ok); font-size: .92rem; }
+.pq-cov h3 { margin: .6rem 0 .3rem; font-size: .95rem; color: var(--ink); }
+.pq-cov ul { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.pq-cov li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-top: 1px solid var(--hair); font-size: .95rem; }
+.pq-cov li b { flex: none; color: var(--ok); font-size: .88rem; }
+@media (max-width: 640px) {
+  /* The coverage list below the table repeats this column. */
+  .pq-section-table th:nth-child(3), .pq-section-table td:nth-child(3) { display: none; }
+  .pq-cov summary b { float: none; display: block; margin: .15rem 0 0; }
+}
 
 /* Practice hub + quiz shells (also used outside index.html). */
 main.home {

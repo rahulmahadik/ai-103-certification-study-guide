@@ -730,6 +730,47 @@ practiceSections.sort(
   (a, b) => practiceOrder.indexOf(a.sectionId) - practiceOrder.indexOf(b.sectionId)
 );
 
+// Syllabus coverage, counted from the items on every build so the page cannot drift from the quizzes.
+const practiceOutline = JSON.parse(readFileSync(join(PRACTICE_SRC, 'outline.json'), 'utf8'));
+const perObjective = new Map();
+for (const s of practiceSections) {
+  for (const it of s.items || []) perObjective.set(it.bullet, (perObjective.get(it.bullet) || 0) + 1);
+}
+const areaCoverage = practiceOutline.skillAreas.map((area) => {
+  const counts = area.subsections.flatMap((sub) => sub.bullets.map((b) => perObjective.get(b) || 0));
+  return { area, counts, covered: counts.filter((n) => n >= 2).length };
+});
+const coverageFor = (name) => areaCoverage.find((c) => c.area.name === name);
+const allCounts = areaCoverage.flatMap((c) => c.counts);
+const coveredTotal = areaCoverage.reduce((n, c) => n + c.covered, 0);
+const questionTotal = allCounts.reduce((n, c) => n + c, 0);
+const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const coverageHeadline =
+  coveredTotal === allCounts.length
+    ? `All ${allCounts.length} syllabus objectives are covered`
+    : `${coveredTotal} of ${allCounts.length} syllabus objectives are covered`;
+const coverageDetails = areaCoverage
+  .map(
+    ({ area, counts, covered }) => `<details class="pq-cov">
+    <summary><span>${escapeText(area.name)}</span><b>${covered} of ${counts.length} objectives</b></summary>
+${area.subsections
+  .map(
+    (sub) => `    <h3>${escapeText(sub.name)}</h3>
+    <ul>
+${sub.bullets
+  .map((b) => {
+    const n = perObjective.get(b) || 0;
+    return `      <li><span>${escapeText(b)}</span><b>${n} ${n === 1 ? 'question' : 'questions'}</b></li>`;
+  })
+  .join('\n')}
+    </ul>`
+  )
+  .join('\n')}
+  </details>`
+  )
+  .join('\n  ');
+
 const sectionRows = practiceSections
   .map((s) => {
     const n = s.items?.length || 0;
@@ -737,7 +778,8 @@ const sectionRows = practiceSections
     const status = ready
       ? `<a href="${s.sectionId}.html">${n} questions</a>`
       : 'Coming';
-    return `<tr><td>${s.skillArea}</td><td>${s.weight}</td><td>${status}</td></tr>`;
+    const c = coverageFor(s.skillArea);
+    return `<tr><td>${s.skillArea}</td><td>${s.weight}</td><td>${c.covered} of ${c.counts.length}</td><td>${status}</td></tr>`;
   })
   .join('\n      ');
 
@@ -746,7 +788,7 @@ writeFileSync(
   page({
     title: 'Practice',
     blurb:
-      'Original AI-103 practice quizzes on GitHub Pages: Previous/Next/Submit, no sign-in. Every outline concept covered; extras on high-weight topics. Review shows a short why, then the concept.',
+      'Original AI-103 practice quizzes on GitHub Pages: Previous/Next/Submit, no sign-in. Every exam objective covered at least twice, more on complex topics. Review explains each answer.',
     head,
     depth: 1,
     path: 'practice/index.html',
@@ -758,7 +800,7 @@ writeFileSync(
   <div class="practice-panel">
   <p class="eyebrow" style="margin:0 0 .4rem;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Exam AI-103</p>
   <h1 style="margin:0 0 .6rem;font-family:'Barlow Condensed','Inter',sans-serif;font-weight:800;font-size:2.4rem;letter-spacing:-.02em;color:var(--ink)">Practice</h1>
-  <p style="margin:0 0 1.4rem;font-size:1.05rem;color:var(--body);max-width:40rem">One question at a time with <strong>Previous / Next / Submit</strong> — every official outline concept has practice items (at least two each, testing different things), grouped by skill area, static on GitHub Pages, <strong>no sign-in</strong>. Submit is always available. After submit, review shows a short why for the correct answer, then the concept. Not dumps, not the real exam, not a Microsoft scaled score of 700.</p>
+  <p style="margin:0 0 1.4rem;font-size:1.05rem;color:var(--body);max-width:40rem">One question at a time with <strong>Previous / Next / Submit</strong> — every official outline concept has practice items (at least two each, and more for complex topics), grouped by skill area, static on GitHub Pages, <strong>no sign-in</strong>. Submit is always available. After submit, review shows a short why for the correct answer, then the concept. Not dumps, not the real exam, not a Microsoft scaled score of 700.</p>
 
   <div style="background:var(--wash);border:1px solid var(--hair);padding:1rem 1.15rem;margin:0 0 1.5rem;border-radius:8px">
     <p style="margin:0 0 .45rem;font-weight:600;color:var(--ink)">Official practice (separate)</p>
@@ -767,11 +809,15 @@ writeFileSync(
 
   <h2 style="font-size:1.15rem;margin:0 0 .7rem;color:var(--ink)">Sections</h2>
   <table class="plain pq-section-table">
-    <thead><tr><th style="width:58%">Skill area</th><th style="width:16%">Weight</th><th>Quiz</th></tr></thead>
+    <thead><tr><th style="width:46%">Skill area</th><th style="width:14%">Weight</th><th style="width:18%">Objectives</th><th>Quiz</th></tr></thead>
     <tbody>
       ${sectionRows}
     </tbody>
   </table>
+
+  <h2 id="coverage" style="font-size:1.15rem;margin:1.8rem 0 .5rem;color:var(--ink)">Syllabus coverage</h2>
+  <p class="pq-cov-lead"><strong>${coverageHeadline}</strong>, each with at least ${Math.min(...allCounts)} questions and up to ${Math.max(...allCounts)} for complex topics: ${questionTotal} questions in total. The objectives come from Microsoft’s <a href="${practiceOutline.source}" target="_blank" rel="noopener">AI-103 study guide</a>. Open an area to see every objective.</p>
+  ${coverageDetails}
 
   <p style="margin:1.5rem 0 0;font-size:.95rem;color:var(--dim)">Also: <a href="../guide/index.html">study guide</a> · <a href="../guide/labs.html">labs</a> · <a href="../cheatsheet.html">cheat sheet</a> · <a href="../glossary.html">glossary</a></p>
   </div>
@@ -813,6 +859,7 @@ for (const section of practiceSections) {
   <p class="eyebrow" style="margin:0 0 .4rem;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Practice · ${section.weight}</p>
   <h1 style="margin:0 0 .6rem;font-family:'Barlow Condensed','Inter',sans-serif;font-weight:800;font-size:2.1rem;letter-spacing:-.02em;color:var(--ink)">${shortTitle}</h1>
   <p style="margin:0 0 1rem"><a href="index.html">← All practice sections</a></p>
+  <p class="pq-cov-note">${coverageFor(section.skillArea).covered} of ${coverageFor(section.skillArea).counts.length} exam objectives in this area covered, at least ${Math.min(...coverageFor(section.skillArea).counts)} questions each. <a href="index.html#coverage">See the full list</a></p>
   <div id="quiz-root" data-src="data/${section.sectionId}.json"></div>
   </div>
 </main>

@@ -20,6 +20,7 @@ Repo rule: `CONTRIBUTING.md` — no real or recalled exam questions.
 | Path | Role |
 | --- | --- |
 | `outline.json` | Verbatim skill areas / subsections / bullets for mapping |
+| `coverage.json` | Minimum items for bullets that need more than two |
 | `sections/<slug>.json` | Items for that skill area (empty until reviewed) |
 | `../tools/check-practice.mjs` | Structural + syllabus gates |
 | `../tools/build-guide.mjs` | Builds `docs/practice/` (gitignored; CI publishes) |
@@ -27,7 +28,7 @@ Repo rule: `CONTRIBUTING.md` — no real or recalled exam questions.
 ## Modes (player)
 
 - **One at a time:** Previous / Next / Submit — never dump the whole section on one page. Submit is always visible.
-- **Coverage:** at least two original items per official outline bullet, and each one tests a different fact or decision. Never add a second item by swapping the nouns in the first.
+- **Coverage:** at least two original items per official outline bullet, and more for complex bullets. The minimum for those is in `coverage.json`, and the checker enforces it. Each item tests a different fact or decision. Never add a second item by swapping the nouns in the first.
 - **Study (default):** untimed.
 - **Pace:** optional timer ≈ 2 minutes × item count (pacing guide only — not an official per-question allotment).
 - **Review:** one item at a time; correct answer shows short why first, then **About this concept**, plus each distractor why and the Learn link.

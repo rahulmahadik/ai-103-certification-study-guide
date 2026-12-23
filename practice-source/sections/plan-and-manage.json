@@ -1193,6 +1193,726 @@
         }
       ],
       "concept": "Combine both controls where needed: allowed_tools limits what the agent can reach, and require_approval adds a human decision to the calls that remain."
+    },
+    {
+      "id": "pm-057",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Choose the appropriate Foundry services for generative AI and agents",
+      "bullet": "Choose the appropriate Foundry services for generative tasks, grounding, vector search, agent workflows, or multimodal processing",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-iq-faq",
+      "guideUrl": "../guide/tools.html",
+      "stem": "A company is building an agent that must understand how employees collaborate across Microsoft 365, including their work context. Which Microsoft IQ workload is designed for this purpose?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Fabric IQ",
+          "why": "Fabric IQ is a semantic layer for business analytics in Microsoft Fabric, not for Microsoft 365 work context."
+        },
+        {
+          "id": "B",
+          "text": "Foundry IQ",
+          "why": "Foundry IQ builds knowledge bases over enterprise content. It is not the Microsoft 365 collaboration layer."
+        },
+        {
+          "id": "C",
+          "text": "Azure Language",
+          "why": "Azure Language analyzes text that you send to it. It holds no context about how employees work together."
+        },
+        {
+          "id": "D",
+          "text": "Work IQ",
+          "why": "Work IQ is the contextual intelligence layer for Microsoft 365 collaboration."
+        }
+      ],
+      "concept": "Match the IQ workload to the data: Work IQ for Microsoft 365 collaboration, Fabric IQ for business analytics, and Foundry IQ for enterprise knowledge."
+    },
+    {
+      "id": "pm-058",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Choose the appropriate Foundry services for generative AI and agents",
+      "bullet": "Choose an appropriate method for retrieval and indexing",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "Users type very short questions, but the indexed documents are long technical explanations. Vector matches are weak. You want a language model to write a possible answer first, and then search with the embedding of that answer. Which technique should you use?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Query augmentation with additional user context",
+          "why": "Augmentation makes a vague query clearer, but the search still uses the question instead of an answer."
+        },
+        {
+          "id": "B",
+          "text": "Hypothetical Document Embeddings (HyDE)",
+          "why": "HyDE embeds a model-generated answer and uses that embedding to find the closest documents."
+        },
+        {
+          "id": "C",
+          "text": "Reciprocal Rank Fusion across the result lists",
+          "why": "This merges ranked results after the searches have run. It does not change what is embedded."
+        },
+        {
+          "id": "D",
+          "text": "Query decomposition into several subqueries",
+          "why": "Decomposition splits a complex question into parts. It does not search with a generated answer."
+        }
+      ],
+      "concept": "HyDE helps when questions and documents are worded very differently. It adds a model call before each search, so test whether the better matches justify the latency."
+    },
+    {
+      "id": "pm-059",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Choose the appropriate Foundry services for generative AI and agents",
+      "bullet": "Choose an appropriate method for retrieval and indexing",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+      "guideUrl": "../guide/optimize.html",
+      "stem": "You must chunk thousands of insurance policies. They are semi-structured text, and section boundaries can be found reliably with patterns. You need chunks that follow the sections, at a low processing cost. Which chunking approach should you choose?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Custom code that parses the structure",
+          "why": "Custom code suits text whose structure can be inferred, and its processing cost is low."
+        },
+        {
+          "id": "B",
+          "text": "One chunk for each complete policy",
+          "why": "A whole policy mixes many topics in one embedding, which makes retrieval less precise."
+        },
+        {
+          "id": "C",
+          "text": "Fixed-size chunks with overlap",
+          "why": "Fixed-size chunks ignore section boundaries, so a chunk can start or end in the middle of a clause."
+        },
+        {
+          "id": "D",
+          "text": "Language model generated descriptions",
+          "why": "Calling a language model for each document raises the processing cost, and the boundaries are already easy to find."
+        }
+      ],
+      "concept": "Choose a chunking approach from the document structure first, then weigh engineering effort against processing cost. Custom code costs more to build but little to run."
+    },
+    {
+      "id": "pm-060",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Choose the appropriate Foundry services for generative AI and agents",
+      "bullet": "Choose appropriate memory, tool, and knowledge integration services for agent solutions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "Eight agents in different frameworks use the same set of approved tools. Each team currently configures the tools and credentials separately. You need to define the set once and expose it through a single MCP-compatible endpoint. What should you use?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "A memory store for each agent",
+          "why": "Memory stores keep information learned from conversations. They do not publish tools to agents."
+        },
+        {
+          "id": "B",
+          "text": "A project for each agent team",
+          "why": "Separate projects isolate the work, but every team would still configure its own tools."
+        },
+        {
+          "id": "C",
+          "text": "A function tool in every agent definition",
+          "why": "This repeats the definition in each agent, which is the duplication you need to remove."
+        },
+        {
+          "id": "D",
+          "text": "A toolbox in Foundry",
+          "why": "A toolbox is a curated set of tools that agents consume through one MCP-compatible endpoint."
+        }
+      ],
+      "concept": "A toolbox centralizes credentials, governance and reuse. Direct tool configuration is still reasonable for a single agent with one or two tools."
+    },
+    {
+      "id": "pm-061",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Choose the appropriate Foundry services for generative AI and agents",
+      "bullet": "Choose appropriate memory, tool, and knowledge integration services for agent solutions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An agent has helped a user complete the same month-end routine several times. The next time the user asks, the agent should apply the steps that worked before. Which type of memory should the agent retrieve?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "User profile memory",
+          "why": "This memory holds facts and preferences about the user, not the steps of a workflow."
+        },
+        {
+          "id": "B",
+          "text": "The conversation history",
+          "why": "A conversation holds the items of one dialogue. It does not turn repeated work into a routine."
+        },
+        {
+          "id": "C",
+          "text": "Procedural memory",
+          "why": "Procedural memory holds reusable how-to routines inferred from earlier interactions."
+        },
+        {
+          "id": "D",
+          "text": "Chat summary memory",
+          "why": "This memory distills the topics of earlier conversations. It is not a reusable routine."
+        }
+      ],
+      "concept": "Each memory type answers a different question: who the user is, what was discussed, or how a task is done. Retrieve only the type that the request needs."
+    },
+    {
+      "id": "pm-062",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Set up AI solutions in Foundry",
+      "bullet": "Design Azure infrastructure for AI apps and agent-based solutions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/environment-setup",
+      "guideUrl": "../guide/plan-and-prepare.html",
+      "stem": "You are planning an environment for Foundry Agent Service. Traffic must stay inside a virtual network. Your organization accepts Microsoft-managed storage for conversations and files, and wants to administer as few resources as possible. Which setup should you choose?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Standard setup with public network access",
+          "why": "This adds resources to administer and still leaves the traffic outside a virtual network."
+        },
+        {
+          "id": "B",
+          "text": "Basic setup with a virtual network",
+          "why": "Basic setup supports network isolation while Microsoft manages the agent data resources."
+        },
+        {
+          "id": "C",
+          "text": "Standard setup with a virtual network",
+          "why": "This also isolates the network, but you would own and administer Storage, Cosmos DB and search."
+        },
+        {
+          "id": "D",
+          "text": "Basic setup with public network access",
+          "why": "This keeps administration low but does not meet the network isolation requirement."
+        }
+      ],
+      "concept": "Two decisions are separate: who owns the agent data, and how the network is isolated. A virtual network requirement alone does not force you into standard setup."
+    },
+    {
+      "id": "pm-063",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Set up AI solutions in Foundry",
+      "bullet": "Design Azure infrastructure for AI apps and agent-based solutions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/virtual-networks",
+      "guideUrl": "../guide/plan-and-prepare.html",
+      "stem": "You are deploying Foundry Agent Service into your own virtual network and must provide a subnet for the agents. Which subnet meets the requirements?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "A /27 subnet delegated to Microsoft.App/environments",
+          "why": "The agent subnet must have this delegation and must be /27 or larger."
+        },
+        {
+          "id": "B",
+          "text": "A /28 subnet delegated to Microsoft.App/environments",
+          "why": "The delegation is correct, but a /28 subnet is smaller than the required minimum size."
+        },
+        {
+          "id": "C",
+          "text": "A /27 subnet that has no delegation",
+          "why": "The size is large enough, but the agent subnet must be delegated."
+        },
+        {
+          "id": "D",
+          "text": "A /24 subnet in a virtual network in another region",
+          "why": "The Foundry resource and the virtual network must be deployed in the same region."
+        }
+      ],
+      "concept": "A /27 is only the minimum. For production workloads with heavy networking demand, start with /24 or larger, because a full subnet limits scaling."
+    },
+    {
+      "id": "pm-064",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Set up AI solutions in Foundry",
+      "bullet": "Choose appropriate deployment options",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+      "guideUrl": "../guide/models.html",
+      "stem": "A company in the European Union must summarize two million archived documents. Processing must stay within the EU data zone, the results are not time-sensitive, and the cost must be as low as possible. Which deployment type should you choose?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Zone Standard",
+          "why": "Processing stays in the zone, but you pay the full price for real-time responses that you do not need."
+        },
+        {
+          "id": "B",
+          "text": "Data Zone Provisioned",
+          "why": "Reserved capacity suits steady real-time traffic. It is not the cheapest choice for a single archive job."
+        },
+        {
+          "id": "C",
+          "text": "Global Batch",
+          "why": "The discount is the same, but the requests can be processed in any Azure region."
+        },
+        {
+          "id": "D",
+          "text": "Data Zone Batch",
+          "why": "It keeps processing in the data zone and has a 50% discount for asynchronous jobs."
+        }
+      ],
+      "concept": "Decide on the processing boundary first, then on the billing model. Batch types trade response time for a lower price within the same boundary choices."
+    },
+    {
+      "id": "pm-065",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Set up AI solutions in Foundry",
+      "bullet": "Choose appropriate deployment options",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+      "guideUrl": "../guide/models.html",
+      "stem": "A government application must have its prompts processed within a single specified Azure geography. It also needs guaranteed throughput and low latency variance during business hours. Which deployment type should you choose?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data Zone Provisioned",
+          "why": "A data zone can span more than one geography, which is wider than the requirement allows."
+        },
+        {
+          "id": "B",
+          "text": "Regional Standard",
+          "why": "It meets the geography requirement, but pay-per-token capacity does not guarantee throughput."
+        },
+        {
+          "id": "C",
+          "text": "Regional Provisioned",
+          "why": "It reserves throughput and processes prompts within the Azure geography that you specify."
+        },
+        {
+          "id": "D",
+          "text": "Global Provisioned",
+          "why": "It reserves throughput, but the requests can be processed in any Azure region."
+        }
+      ],
+      "concept": "Provisioned types all reserve capacity. They differ in where processing can take place: any region, a data zone, or one geography."
+    },
+    {
+      "id": "pm-066",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Set up AI solutions in Foundry",
+      "bullet": "Choose appropriate deployment options",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types",
+      "guideUrl": "../guide/models.html",
+      "stem": "You fine-tuned a model and want to evaluate it for a few hours before you decide whether to release it. You do not need an SLA or a data residency guarantee. Which deployment type is intended for this purpose?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Global Standard",
+          "why": "This type is for general workloads that stay deployed, not for short evaluation of a fine-tuned model."
+        },
+        {
+          "id": "B",
+          "text": "Developer",
+          "why": "This type exists only to evaluate fine-tuned models and has a 24-hour lifetime."
+        },
+        {
+          "id": "C",
+          "text": "Global Batch",
+          "why": "This type runs large asynchronous jobs at a discount. It is not the evaluation tier for fine-tuned models."
+        },
+        {
+          "id": "D",
+          "text": "Regional Provisioned",
+          "why": "This type reserves capacity for production throughput, which a short evaluation does not need."
+        }
+      ],
+      "concept": "Never point production traffic at a Developer deployment. After the evaluation succeeds, redeploy the model with a type that offers an SLA."
+    },
+    {
+      "id": "pm-067",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Manage, monitor, and secure AI systems",
+      "bullet": "Manage quotas, scaling, rate limits, and cost footprints for model and agent workloads",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An application occasionally receives HTTP 429 responses during short traffic peaks. The responses contain a retry-after-ms header. How should the client handle these responses?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Wait for the time in the header, then retry",
+          "why": "The header gives the recommended wait before the next attempt."
+        },
+        {
+          "id": "B",
+          "text": "Switch to a new API key and send the request again",
+          "why": "The limits apply to the deployment, so using a different key gives no additional capacity."
+        },
+        {
+          "id": "C",
+          "text": "Increase max_output_tokens and send the request again",
+          "why": "A higher output limit does not add capacity and can make each request count for more tokens."
+        },
+        {
+          "id": "D",
+          "text": "Retry immediately until the request succeeds",
+          "why": "Immediate retries add more requests while the limit is active, which prolongs the problem."
+        }
+      ],
+      "concept": "When the header is missing, use exponential backoff with random jitter. Jitter stops many clients from retrying at the same moment."
+    },
+    {
+      "id": "pm-068",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Manage, monitor, and secure AI systems",
+      "bullet": "Manage quotas, scaling, rate limits, and cost footprints for model and agent workloads",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A cost analyst must view model quota usage across an Azure subscription. The analyst must not receive any broader read access. What should you assign?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Foundry User, at the project scope",
+          "why": "This role is for building in a project. It is not the minimum role for viewing subscription quota."
+        },
+        {
+          "id": "B",
+          "text": "Cognitive Services Usages Reader, at the resource group scope",
+          "why": "The usages API works at subscription scope, so a resource group assignment does not authorize it."
+        },
+        {
+          "id": "C",
+          "text": "Reader, at the subscription scope",
+          "why": "This works, but it also grants read access to everything else in the subscription."
+        },
+        {
+          "id": "D",
+          "text": "Cognitive Services Usages Reader, at the subscription scope",
+          "why": "This role gives the minimum access needed to view quota across the subscription."
+        }
+      ],
+      "concept": "Quota belongs to a subscription, split by region, model and deployment type. That is why the role must be assigned at the subscription scope."
+    },
+    {
+      "id": "pm-069",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Manage, monitor, and secure AI systems",
+      "bullet": "Configure security, including managed identity, private networking, keyless credentials, and role policies",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A developer must build and test agents in an existing Foundry project. The developer must not manage the project or assign roles. Which built-in role follows the principle of least privilege?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Foundry Agent Consumer",
+          "why": "This role only allows interaction with agent endpoints. The developer could not create agents."
+        },
+        {
+          "id": "B",
+          "text": "Foundry Project Manager",
+          "why": "This role adds project management actions and conditional role assignment, which are not allowed here."
+        },
+        {
+          "id": "C",
+          "text": "Foundry User",
+          "why": "This is the least-privilege role for developers who build and test agents."
+        },
+        {
+          "id": "D",
+          "text": "Foundry Account Owner",
+          "why": "This role manages projects and resources across the account, which is far more than required."
+        }
+      ],
+      "concept": "Foundry User was previously named Azure AI User, so older articles and scripts can show the earlier name for the same role."
+    },
+    {
+      "id": "pm-070",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Manage, monitor, and secure AI systems",
+      "bullet": "Configure security, including managed identity, private networking, keyless credentials, and role policies",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A team lead must manage a Foundry project, build agents in it, and give team members the Foundry User role. The lead must not be able to assign any other role. Which role should you assign to the lead?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Foundry User",
+          "why": "This role can build in the project, but it cannot give other people access."
+        },
+        {
+          "id": "B",
+          "text": "Foundry Project Manager",
+          "why": "It covers project management and building, and it can assign only the Foundry User role."
+        },
+        {
+          "id": "C",
+          "text": "Foundry Agent Consumer",
+          "why": "This role only calls agent endpoints. It can neither build agents nor assign roles."
+        },
+        {
+          "id": "D",
+          "text": "Foundry Account Owner",
+          "why": "This role can also assign registry and monitoring roles, and it is meant for managing resources."
+        }
+      ],
+      "concept": "Conditional role assignment lets a lead onboard a team without becoming a full access administrator. Check which roles can be delegated before you choose one."
+    },
+    {
+      "id": "pm-071",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Implement responsible AI across generative AI and agentic systems",
+      "bullet": "Configure safety filters, guardrails, risk detection, and content moderation",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/use-blocklist",
+      "guideUrl": "../guide/responsible-ai.html",
+      "stem": "A company wants user messages to be flagged when they contain the code names of unreleased products. The built-in harm categories do not detect these names. What should you add?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "A custom blocklist",
+          "why": "A blocklist screens text for the specific terms that you define."
+        },
+        {
+          "id": "B",
+          "text": "Protected material detection",
+          "why": "This detects known third-party text and code. Your internal code names are not in that set."
+        },
+        {
+          "id": "C",
+          "text": "A lower severity threshold",
+          "why": "This makes the harm categories stricter, but they still do not recognize the code names."
+        },
+        {
+          "id": "D",
+          "text": "Prompt Shields",
+          "why": "Prompt Shields detects attacks on the model, not terms that are specific to your company."
+        }
+      ],
+      "concept": "Blocklists work together with the AI classifiers. Use classifiers for general harm and a blocklist for exact terms that matter only to your organization."
+    },
+    {
+      "id": "pm-072",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Implement responsible AI across generative AI and agentic systems",
+      "bullet": "Apply responsible AI instrumentation, including evaluators, safety evaluations, and explanation tooling",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent",
+      "guideUrl": "../guide/models.html",
+      "stem": "You run the AI Red Teaming Agent against a chat application before release. Which metric shows how often the simulated attacks produced undesirable content?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Groundedness",
+          "why": "Groundedness checks whether an answer is supported by its context. It does not score attacks."
+        },
+        {
+          "id": "B",
+          "text": "Response Completeness",
+          "why": "This compares a response with a ground truth answer and has no connection to attacks."
+        },
+        {
+          "id": "C",
+          "text": "Tool Call Accuracy",
+          "why": "This checks whether an agent made the right tool calls with the right parameters."
+        },
+        {
+          "id": "D",
+          "text": "Attack Success Rate",
+          "why": "It is calculated by scoring each attack-response pair from the red teaming run."
+        }
+      ],
+      "concept": "A lower rate is better. Run the scan again after each change to prompts, guardrails or models, because a fix for one attack can leave another open."
+    },
+    {
+      "id": "pm-073",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Implement responsible AI across generative AI and agentic systems",
+      "bullet": "Implement auditing through trace logging, provenance metadata, and approval workflows",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "You enabled tracing for an agent. A reviewer finds customers' bank account numbers in the recorded tool arguments. You must keep tracing enabled. What should you do?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Wait for the traces to expire after 90 days",
+          "why": "The numbers would stay readable until then, and every new trace would add more of them."
+        },
+        {
+          "id": "B",
+          "text": "Move the numbers from tool arguments to span attributes",
+          "why": "Span attributes are part of the same telemetry, so the numbers would still be recorded."
+        },
+        {
+          "id": "C",
+          "text": "Redact the numbers before they reach telemetry",
+          "why": "Sensitive data should be removed or minimized before it is written to the traces."
+        },
+        {
+          "id": "D",
+          "text": "Give fewer people access to the traces",
+          "why": "Fewer people would see the numbers, but the traces would still store them."
+        }
+      ],
+      "concept": "Treat traces as another data store that needs protection. Never put secrets or tokens in prompts, tool arguments or span attributes."
+    },
+    {
+      "id": "pm-074",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Set up AI solutions in Foundry",
+      "bullet": "Integrate Foundry projects with continuous integration and continuous deployment (CI/CD) pipelines",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "A GitHub Actions workflow evaluates two versions of an agent in one run. You need the results of the new version to be compared statistically against the version that is in production. Which input should identify the production version?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "The project endpoint of the production agent",
+          "why": "The endpoint identifies the project. It does not select one agent version as the baseline."
+        },
+        {
+          "id": "B",
+          "text": "baseline-agent-id",
+          "why": "This input names the agent version that the other versions are compared against."
+        },
+        {
+          "id": "C",
+          "text": "agent-ids, with only the production version",
+          "why": "The new version would then not be evaluated, so there would be nothing to compare."
+        },
+        {
+          "id": "D",
+          "text": "The evaluators list in the dataset file",
+          "why": "This list selects the evaluators to run. It does not identify an agent version."
+        }
+      ],
+      "concept": "The results include confidence intervals and significance tests. Use enough test queries, because a small dataset rarely proves that a difference is real."
+    },
+    {
+      "id": "pm-075",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Manage, monitor, and secure AI systems",
+      "bullet": "Monitor model performance, drift, safety events, and grounding quality",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "An agent passed adversarial testing before release. The security team wants the same kind of testing to continue in production every week, to find new safety and security vulnerabilities. What should you set up?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Scheduled red teaming",
+          "why": "It runs adversarial tests on a schedule to probe for safety and security vulnerabilities."
+        },
+        {
+          "id": "B",
+          "text": "Scheduled evaluation",
+          "why": "This uses test datasets to detect drift. It does not attack the agent."
+        },
+        {
+          "id": "C",
+          "text": "Continuous evaluation",
+          "why": "This scores a sample of real traffic. It does not send adversarial prompts."
+        },
+        {
+          "id": "D",
+          "text": "Azure Monitor alerts",
+          "why": "Alerts notify you when a threshold is crossed. They do not perform any tests."
+        }
+      ],
+      "concept": "Production monitoring combines several signals: sampled traffic, fixed test sets, adversarial probes and alerts. Each one finds problems that the others miss."
+    },
+    {
+      "id": "pm-076",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Plan and manage an Azure AI solution",
+      "subsection": "Implement responsible AI across generative AI and agentic systems",
+      "bullet": "Govern agent behavior with oversight modes, constraints, and tool-access controls",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling",
+      "guideUrl": "../guide/agents-and-operations.html",
+      "stem": "Your application runs a function for an agent by using DefaultAzureCredential. The function only needs to read one storage container. You must limit the damage if the agent requests something unexpected. What should you do?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use an account key with a long random value",
+          "why": "A key gives broad access to the account and has to be stored and rotated."
+        },
+        {
+          "id": "B",
+          "text": "Lower the temperature so that calls are predictable",
+          "why": "Sampling settings do not limit which operations the identity is allowed to perform."
+        },
+        {
+          "id": "C",
+          "text": "Tell the agent in its instructions to only read data",
+          "why": "Instructions guide the model but do not enforce anything if the model is misled."
+        },
+        {
+          "id": "D",
+          "text": "Give that identity read access to the one container",
+          "why": "Least privilege on the identity limits what any call can do, whatever the model asks for."
+        }
+      ],
+      "concept": "Permissions are enforced outside the model, so they still hold after a successful prompt injection. Use them together with approvals and tool restrictions."
     }
   ]
 }

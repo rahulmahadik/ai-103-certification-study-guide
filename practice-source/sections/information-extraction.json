@@ -581,6 +581,402 @@
         }
       ],
       "concept": "If you do not specify a method, the service chooses one from the field's type and description. Set it explicitly when the difference matters to a downstream system."
+    },
+    {
+      "id": "ie-029",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Ingest and index content, such as documents, images, audio, and video",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-concept-intro",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "An enrichment pipeline extracts entities from contracts into a search index. A data science team also needs the enriched output as tables and blobs in Azure Storage. What should you add to the skillset?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "A second search index",
+          "why": "An index serves search queries. The team asked for tables and blobs in Azure Storage."
+        },
+        {
+          "id": "B",
+          "text": "A semantic configuration",
+          "why": "This tells the semantic ranker which fields to use. It does not write data to storage."
+        },
+        {
+          "id": "C",
+          "text": "A knowledge store",
+          "why": "It writes enriched content to Azure Storage for tools and downstream processes."
+        },
+        {
+          "id": "D",
+          "text": "An enrichment cache",
+          "why": "The cache lets later runs reuse skill output. It is not designed as output for another team."
+        }
+      ],
+      "concept": "The same enriched content can go to an index and a knowledge store. You define the knowledge store in the skillset, and projections decide how the data is shaped."
+    },
+    {
+      "id": "ie-030",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Configure semantic search, hybrid search, and vector search for grounding",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "A hybrid query runs a full-text search and a vector search in parallel. The two methods score documents on different scales. How does Azure AI Search produce one ranked list?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "It adds the two raw scores together",
+          "why": "The scores use different scales, so adding them would favor one method over the other."
+        },
+        {
+          "id": "B",
+          "text": "It applies Reciprocal Rank Fusion",
+          "why": "Fusion combines the rank of each document in every list, not the raw scores."
+        },
+        {
+          "id": "C",
+          "text": "It returns the full-text results before the vector results",
+          "why": "The two result sets are merged into one ranking. They are not placed one after the other."
+        },
+        {
+          "id": "D",
+          "text": "It keeps only documents that both searches returned",
+          "why": "A document found by only one of the searches can still appear in the merged results."
+        }
+      ],
+      "concept": "Because fusion uses positions, a document that ranks well in both lists rises to the top. Semantic ranking can then reorder the merged results."
+    },
+    {
+      "id": "ie-031",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Configure semantic search, hybrid search, and vector search for grounding",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "A search solution cannot use the built-in access control list support. Users must see only the documents that their groups are allowed to read. How should you implement this in the index and the query?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Store group IDs in a filterable field and filter with search.in",
+          "why": "Each query then returns only documents whose field contains one of the user's groups."
+        },
+        {
+          "id": "B",
+          "text": "Store group IDs in a semantic configuration and turn on semantic ranking",
+          "why": "Semantic ranking reorders the results. It does not remove documents for security reasons."
+        },
+        {
+          "id": "C",
+          "text": "Store group IDs in the system message and ask the model to skip other documents",
+          "why": "The model would already have received the restricted text, and instructions can be bypassed."
+        },
+        {
+          "id": "D",
+          "text": "Store group IDs in a searchable field and add them to the search text",
+          "why": "Matching text affects the ranking. It does not reliably exclude documents the user may not read."
+        }
+      ],
+      "concept": "Apply the filter in trusted server code and take the group IDs from the validated sign-in token. Never accept them from the client."
+    },
+    {
+      "id": "ie-032",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Configure semantic search, hybrid search, and vector search for grounding",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "A results page must show, under each hit, a short passage taken word for word from the document that best summarizes it. You already use semantic ranking. Which feature provides this?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Vector quantization",
+          "why": "Quantization reduces the size of a vector index. It returns no text."
+        },
+        {
+          "id": "B",
+          "text": "Semantic answers",
+          "why": "An answer is an optional extra that responds to a question. It is not a passage for each result."
+        },
+        {
+          "id": "C",
+          "text": "A scoring profile",
+          "why": "A scoring profile raises the score of documents by your criteria. It does not extract passages."
+        },
+        {
+          "id": "D",
+          "text": "Semantic captions",
+          "why": "Captions are verbatim passages that best summarize the content of each result."
+        }
+      ],
+      "concept": "Captions are extracted, not generated, so they cannot introduce new claims. That makes them suitable for users who must check the source."
+    },
+    {
+      "id": "ie-033",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Implement enrichment by using custom or built-in skills for text, images, and layout",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-concept-image-scenarios",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "A skillset runs OCR on images that are embedded in PDF files. The index must hold one field that contains the document text together with the text from the images. Which skill should you add?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Text Split",
+          "why": "This skill divides long text into chunks. It does not combine text from two sources."
+        },
+        {
+          "id": "B",
+          "text": "Image Analysis",
+          "why": "This skill returns tags and captions for images. It does not put OCR text into the document."
+        },
+        {
+          "id": "C",
+          "text": "Text Merge",
+          "why": "It combines the document text and the OCR output into a single field."
+        },
+        {
+          "id": "D",
+          "text": "Entity Recognition",
+          "why": "This skill finds names, places and other entities. It does not rebuild the document text."
+        }
+      ],
+      "concept": "Merge before you chunk. Then a chunk that refers to a figure can also contain the text that was printed in it."
+    },
+    {
+      "id": "ie-034",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Implement enrichment by using custom or built-in skills for text, images, and layout",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-concept-intro",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "A skillset calls expensive skills on a large document set. You often change only the last skill, and you want later runs to reuse the output of the skills that did not change. What should you enable?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "A faster indexer schedule",
+          "why": "Running more often repeats the expensive work more often. It does not reuse any output."
+        },
+        {
+          "id": "B",
+          "text": "An enrichment cache",
+          "why": "The cache keeps skill output so that later skillset runs can use it again."
+        },
+        {
+          "id": "C",
+          "text": "Semantic ranking",
+          "why": "This affects the order of query results. It has no role during enrichment."
+        },
+        {
+          "id": "D",
+          "text": "A knowledge store",
+          "why": "This saves enriched content for other applications. It is not meant to skip skills in later runs."
+        }
+      ],
+      "concept": "The cache is a preview feature and uses your Azure Storage account. It saves the most when the skills early in the pipeline are the expensive ones."
+    },
+    {
+      "id": "ie-035",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Configure RAG ingestion flow, including documents and using optical character recognition (OCR)",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-textsplit",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "You chunk manuals with the Text Split skill in pages mode. Some answers are incomplete because the explanation starts in one chunk and ends in the next. Which parameter should you set?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "pageOverlapLength",
+          "why": "Overlapping text preserves continuity between neighboring chunks."
+        },
+        {
+          "id": "B",
+          "text": "textSplitMode, to sentences",
+          "why": "Each chunk would then be a single sentence, which holds even less of the explanation."
+        },
+        {
+          "id": "C",
+          "text": "maximumPageLength, to a smaller value",
+          "why": "Smaller pages create more boundaries, so explanations would be divided more often."
+        },
+        {
+          "id": "D",
+          "text": "defaultLanguageCode",
+          "why": "This tells the skill which language to use. It does not repeat any text between chunks."
+        }
+      ],
+      "concept": "Overlap increases the number of tokens that you embed and store. Start with a modest overlap and measure whether retrieval improves."
+    },
+    {
+      "id": "ie-036",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Build retrieval and grounding pipelines",
+      "bullet": "Configure RAG ingestion flow, including documents and using optical character recognition (OCR)",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/search/index-projections-concept-intro",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "An indexer splits each PDF into many chunks. Every chunk must be its own search document in one index and must repeat the file name and creation date of its PDF. What should you define in the skillset?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "A deletion detection policy",
+          "why": "This removes index content when the source file is deleted. It does not create chunk documents."
+        },
+        {
+          "id": "B",
+          "text": "A semantic configuration",
+          "why": "This selects the fields for semantic ranking and is part of the index, not the chunking step."
+        },
+        {
+          "id": "C",
+          "text": "A synonym map",
+          "why": "This expands query terms at search time. It has no influence on how chunks are stored."
+        },
+        {
+          "id": "D",
+          "text": "An index projection",
+          "why": "It controls one-to-many indexing and can repeat parent fields for each chunk."
+        }
+      ],
+      "concept": "Repeating parent fields in one index is the recommended layout. Classic search has no joins, so splitting parents and chunks makes queries harder."
+    },
+    {
+      "id": "ie-037",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Extract content from documents",
+      "bullet": "Extract information by using multimodal pipelines that combine OCR, layout analysis, and field extraction",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/train/composed-models",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "You trained separate custom Document Intelligence models for supply, equipment and furniture purchase orders. The application must call one model ID and have each document analyzed by the right model. What should you create?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "A larger training set for one of the models",
+          "why": "More samples improve that model. They do not route the other two types of order."
+        },
+        {
+          "id": "B",
+          "text": "A separate endpoint for each of the models",
+          "why": "The application would then have to decide which model to call, which you want to avoid."
+        },
+        {
+          "id": "C",
+          "text": "A composed model",
+          "why": "It groups custom models under one model ID and uses a classifier to route each document."
+        },
+        {
+          "id": "D",
+          "text": "A custom template model",
+          "why": "One template model relies on a single defined layout, but these orders have different forms."
+        }
+      ],
+      "concept": "In version 4.0 the classifier is trained explicitly, so you can improve routing by adding samples of the types that are confused."
+    },
+    {
+      "id": "ie-038",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Extract content from documents",
+      "bullet": "Extract information by using multimodal pipelines that combine OCR, layout analysis, and field extraction",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "You need only the words and paragraphs from scanned letters. You do not need layout analysis, tables or custom fields. Which Content Understanding analyzer is the simplest fit?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "prebuilt-invoice",
+          "why": "This extracts invoice fields. A letter does not have those fields."
+        },
+        {
+          "id": "B",
+          "text": "prebuilt-read",
+          "why": "It provides basic text extraction without layout analysis and works with scans."
+        },
+        {
+          "id": "C",
+          "text": "prebuilt-layout",
+          "why": "This also extracts tables, figures and structure, which goes beyond the requirement."
+        },
+        {
+          "id": "D",
+          "text": "prebuilt-digitalParse",
+          "why": "This reads the internal structure of digital files. Scanned letters contain only images."
+        }
+      ],
+      "concept": "The content extraction analyzers build on each other. Choose the lightest one that returns what you need, and check whether the input is digital or scanned."
+    },
+    {
+      "id": "ie-039",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement information extraction solutions",
+      "subsection": "Extract content from documents",
+      "bullet": "Implement analyzers for generating structured or markdown outputs for downstream reasoning by using Content Understanding",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/analyzer-improvement",
+      "guideUrl": "../guide/information-extraction.html",
+      "stem": "A custom Content Understanding document analyzer works well, except on a new supplier's form, where several values are wrong. What should you do to improve the analyzer for this format?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Add labeled samples of the new form",
+          "why": "Corrected samples show the analyzer the relevant values, layout and terms of the format."
+        },
+        {
+          "id": "B",
+          "text": "Turn off confidence scores",
+          "why": "Hiding the scores removes a useful warning. The extracted values would still be wrong."
+        },
+        {
+          "id": "C",
+          "text": "Remove the descriptions from the fields",
+          "why": "Descriptions guide the extraction, so removing them is likely to make the results worse."
+        },
+        {
+          "id": "D",
+          "text": "Convert the form to a lower resolution",
+          "why": "A lower resolution makes the text harder to read and gives the analyzer less to work with."
+        }
+      ],
+      "concept": "Use low confidence scores to find the formats that need samples. A few corrected examples of a difficult format are a better start than many easy ones."
     }
   ]
 }

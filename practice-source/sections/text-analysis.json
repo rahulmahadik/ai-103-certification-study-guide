@@ -581,6 +581,258 @@
         }
       ],
       "concept": "Use the standard API when the source language is known. Live Interpreter supports prebuilt voices and, with approval, personal voice for the spoken output."
+    },
+    {
+      "id": "tx-029",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Apply language model text analysis",
+      "bullet": "Implement solutions to extract entities, topics, summaries, and structured JSON outputs by using generative prompting and Foundry Tools",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/how-to/conversation-summarization",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "A support center stores two-party chat logs between customers and agents. For each chat, you need a short statement of the customer's problem and a short statement of how it was solved. Which Azure Language capability should you use?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sentiment analysis with opinion mining on each message of the conversation",
+          "why": "This shows how the customer felt, not what was wrong or how it was solved."
+        },
+        {
+          "id": "B",
+          "text": "Conversation summarization with the chapter title aspect",
+          "why": "Chapter titles divide a conversation into topics. They do not separate the problem from the solution."
+        },
+        {
+          "id": "C",
+          "text": "Conversation summarization with the issue and resolution aspects",
+          "why": "These aspects are designed for call center chats between a customer and an agent."
+        },
+        {
+          "id": "D",
+          "text": "Key phrase extraction on each message of the conversation",
+          "why": "Key phrases list the main terms. They do not state what the problem was or how it ended."
+        }
+      ],
+      "concept": "Select the summarization aspect from the output that you need. Narrative and chapter aspects suit general meetings with any number of people."
+    },
+    {
+      "id": "tx-030",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Apply language model text analysis",
+      "bullet": "Build solutions that translate text by using Azure Translator in Foundry Tools or LLM-powered translation flows",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/translator/custom-translator/overview",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "Standard Azure Translator output uses the wrong terms for an aircraft manufacturer. The company has thousands of manual pages that people already translated, and it needs a neural machine translation system that uses its terminology. What should you use?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "Custom named entity recognition",
+          "why": "This finds entities in text. It does not translate or learn from translated pages."
+        },
+        {
+          "id": "B",
+          "text": "Custom Translator",
+          "why": "It trains a customized translation system on your own parallel documents."
+        },
+        {
+          "id": "C",
+          "text": "Asynchronous batch document translation",
+          "why": "This translates many files and keeps their layout, but it does not learn your terms by itself."
+        },
+        {
+          "id": "D",
+          "text": "A higher Translator pricing tier",
+          "why": "A higher tier changes throughput and price. The standard model still uses the same terms."
+        }
+      ],
+      "concept": "Parallel documents hold the same content in both languages. Compare the BLEU score of the custom system with the standard one before you publish it."
+    },
+    {
+      "id": "tx-031",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Apply language model text analysis",
+      "bullet": "Build solutions that translate text by using Azure Translator in Foundry Tools or LLM-powered translation flows",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/overview",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "A marketing application must translate the same message in a formal tone for one audience and in an informal tone for another. Which option in Azure Translator supports this requirement?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "Translation with a generative AI model",
+          "why": "Translation with these models supports formal, informal and neutral tone variants."
+        },
+        {
+          "id": "B",
+          "text": "Automatic language detection",
+          "why": "This identifies the language of the source text. It does not control the tone of the translation."
+        },
+        {
+          "id": "C",
+          "text": "Transliteration",
+          "why": "This converts text from one script to another without changing its tone or its language."
+        },
+        {
+          "id": "D",
+          "text": "Translation with the standard NMT model",
+          "why": "Standard neural translation suits high-volume traffic, but tone control is offered with generative models."
+        }
+      ],
+      "concept": "Generative translation needs a Microsoft Foundry resource. A common design sends routine traffic to NMT and only tone-sensitive content to a generative model."
+    },
+    {
+      "id": "tx-032",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Implement speech solutions",
+      "bullet": "Implement workflows to convert speech to text and text to speech for agentic interactions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/batch-transcription",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "A company has 40,000 recorded calls in Azure Blob Storage. They must be transcribed at low effort, and results can arrive hours later. Which Speech capability should you use?",
+      "answer": "D",
+      "options": [
+        {
+          "id": "A",
+          "text": "Speech synthesis",
+          "why": "Synthesis creates audio from text, which is the opposite of what you need."
+        },
+        {
+          "id": "B",
+          "text": "Real-time speech to text",
+          "why": "This handles audio as it is spoken. You would have to stream every recording yourself."
+        },
+        {
+          "id": "C",
+          "text": "The Voice Live API",
+          "why": "This API is for live conversations with a voice agent, not for an archive of recordings."
+        },
+        {
+          "id": "D",
+          "text": "Batch transcription",
+          "why": "It transcribes large amounts of stored audio and returns the results asynchronously."
+        }
+      ],
+      "concept": "Jobs are scheduled on a best-effort basis, so a job can wait before it starts. Do not use batch transcription when a person is waiting for the text."
+    },
+    {
+      "id": "tx-033",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Implement speech solutions",
+      "bullet": "Implement workflows to convert speech to text and text to speech for agentic interactions",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "A voice agent reads confirmation codes too quickly, and callers ask it to repeat them. You must slow down only the code and add a short pause before it. What should you use?",
+      "answer": "C",
+      "options": [
+        {
+          "id": "A",
+          "text": "A phrase list",
+          "why": "A phrase list helps the service to recognize spoken input. It does not affect the voice output."
+        },
+        {
+          "id": "B",
+          "text": "A custom speech model",
+          "why": "This improves transcription accuracy. It does not control how text is spoken."
+        },
+        {
+          "id": "C",
+          "text": "Speech Synthesis Markup Language (SSML)",
+          "why": "SSML controls speaking rate and pauses for specific parts of the text."
+        },
+        {
+          "id": "D",
+          "text": "A lower sampling temperature",
+          "why": "Temperature affects the wording that a model generates, not the speed of the speech."
+        }
+      ],
+      "concept": "SSML can also adjust pitch, volume and pronunciation, and can use several voices in one document. Apply it only where plain text sounds wrong."
+    },
+    {
+      "id": "tx-034",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Implement speech solutions",
+      "bullet": "Integrate speech as an agent modality, including custom speech models",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "A voice agent runs on a kiosk with a loudspeaker. The agent sometimes picks up its own spoken answer and responds to it. Which Voice Live feature addresses this problem?",
+      "answer": "B",
+      "options": [
+        {
+          "id": "A",
+          "text": "End-of-turn detection",
+          "why": "This decides when the user has finished speaking. It does not remove the agent's own audio."
+        },
+        {
+          "id": "B",
+          "text": "Echo cancellation",
+          "why": "It prevents the agent from picking up its own responses."
+        },
+        {
+          "id": "C",
+          "text": "Avatar integration",
+          "why": "This adds a visual identity to the agent and has no effect on the audio input."
+        },
+        {
+          "id": "D",
+          "text": "Noise suppression",
+          "why": "This reduces sounds from the surroundings. The agent's own voice is a different problem."
+        }
+      ],
+      "concept": "Voice agents fail in audio-specific ways. Test with the real speaker, microphone and room, because a headset hides echo problems."
+    },
+    {
+      "id": "tx-035",
+      "origin": "original",
+      "outlineAsOf": "2026-04-16",
+      "rechecked": "2026-12-24",
+      "skillArea": "Implement text analysis solutions",
+      "subsection": "Implement speech solutions",
+      "bullet": "Integrate speech as an agent modality, including custom speech models",
+      "learnUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/custom-speech-overview",
+      "guideUrl": "../guide/text-analysis.html",
+      "stem": "You plan to train a custom speech model with many hours of recorded audio and matching transcripts. What should you check before you create the Speech resource?",
+      "answer": "A",
+      "options": [
+        {
+          "id": "A",
+          "text": "That the region has dedicated hardware for training with audio data",
+          "why": "Training with audio data should use a resource in such a region."
+        },
+        {
+          "id": "B",
+          "text": "That every recording has been converted into SSML before it is uploaded",
+          "why": "SSML controls speech output. Training uses audio files and written transcripts."
+        },
+        {
+          "id": "C",
+          "text": "That the region is the one closest to the people who made the recordings",
+          "why": "Distance affects network latency. It does not determine whether audio training is well supported."
+        },
+        {
+          "id": "D",
+          "text": "That the resource has a project for each of the speakers in the recordings",
+          "why": "Training uses the audio and transcripts together. It does not need a project for each speaker."
+        }
+      ],
+      "concept": "Region support differs between speech features. Check the region table first, because a resource cannot be moved to another region later by changing a setting."
     }
   ]
 }
