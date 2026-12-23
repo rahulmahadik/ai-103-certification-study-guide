@@ -2,7 +2,7 @@
 
 Original section quizzes for GitHub Pages. **Not** Microsoft Learn labs, **not** the official practice assessment, **not** exam dumps.
 
-Full methodology (store, not published): see the cloud-agent `docs/mcq-methodology-research.md` brief. Repo rule: `CONTRIBUTING.md` — no real or recalled exam questions.
+Repo rule: `CONTRIBUTING.md` — no real or recalled exam questions.
 
 ## Rules before any item ships
 
