@@ -10,7 +10,7 @@
       "id": "cv-001",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Implement a solution that generates images from text prompts and reference media",
@@ -27,7 +27,7 @@
         {
           "id": "B",
           "text": "Image generations on gpt-image-1, with the bottle photo attached to the prompt.",
-          "why": "gpt-image-1 was shut down on 23 October 2026. The generations operation describes images from a text prompt. The reference photo belongs on the edits call, which is the operation that takes image input."
+          "why": "gpt-image-1 retired on 28 October 2026. The generations operation describes images from a text prompt. The reference photo belongs on the edits call, which is the operation that takes image input."
         },
         {
           "id": "C",
@@ -40,13 +40,13 @@
           "why": "An image analyzer reads a photo and returns the fields you defined. It does not paint a new beach scene from the bottle photo and a prompt."
         }
       ],
-      "concept": "gpt-image-1 was shut down on 23 October 2026; the same page tells you to use gpt-image-2.5-sunburst or gpt-image-2.5-flare. The bottle photo is the reference image this call accepts. This maps to: Implement a solution that generates images from text prompts and reference media."
+      "concept": "gpt-image-1 retired on 28 October 2026; the same page tells you to use gpt-image-2.5-sunburst or gpt-image-2.5-flare. The bottle photo is the reference image this call accepts. This maps to: Implement a solution that generates images from text prompts and reference media."
     },
     {
       "id": "cv-002",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Implement a solution that generates videos from text prompts and reference media",
@@ -63,7 +63,7 @@
         {
           "id": "B",
           "text": "A sora-2 video job with input_reference set to the pack photo, then poll and download.",
-          "why": "Sora 2 (model sora-2, or sora-2-pro) generates video from a prompt input_reference is one image used as the first frame, and its pixel size must match the output size."
+          "why": "Sora 2 (model sora-2) generates video from a prompt. input_reference is one image used as the first frame, and its pixel size must match the output size."
         },
         {
           "id": "C",
@@ -82,7 +82,7 @@
       "id": "cv-003",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Configure image-editing workflows, including inpainting, mask-based edits, and prompt-driven modifications",
@@ -112,7 +112,7 @@
           "why": "Field extraction reads the price that is already printed. It does not replace those pixels with a new price."
         }
       ],
-      "concept": "Fully transparent areas (alpha zero) mark where the source image should be edited, and the mask must match the source dimensions. That is inpainting of the sign. The model list includes. gpt-image-2.5-sunburst and gpt-image-2.5-flare; gpt-image-1 was shut down on 23 October 2026. This maps to: Configure image-editing workflows, including inpainting, mask-based edits, and prompt-driven modifications."
+      "concept": "Fully transparent areas (alpha zero) mark where the source image should be edited, and the mask must match the source dimensions. That is inpainting of the sign. The model list includes. gpt-image-2.5-sunburst and gpt-image-2.5-flare; gpt-image-1 retired on 28 October 2026. This maps to: Configure image-editing workflows, including inpainting, mask-based edits, and prompt-driven modifications."
     },
     {
       "id": "cv-004",
@@ -154,7 +154,7 @@
       "id": "cv-005",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Select and apply appropriate generation and editing controls provided by the platform",
@@ -184,7 +184,7 @@
           "why": "This stem has a prompt and no source photo. Count, quality, and background are the generations controls the call actually defines. A reference photo is input to the edits operation, not a substitute for those settings."
         }
       ],
-      "concept": "gpt-image-2.5-sunburst and gpt-image-2.5-flare add quality values xhigh and max beside low, medium, high, and auto. background transparent, opaque, or auto is supported on those models, and transparent requires PNG or WebP. The operation does not define a seed. gpt-image-1 was shut down on 23 October 2026. This maps to: Select and apply appropriate generation and editing controls provided by the platform."
+      "concept": "gpt-image-2.5-sunburst and gpt-image-2.5-flare add quality values xhigh and max beside low, medium, high, and auto. background transparent, opaque, or auto is supported on those models, and transparent requires PNG or WebP. The operation does not define a seed. gpt-image-1 retired on 28 October 2026. This maps to: Select and apply appropriate generation and editing controls provided by the platform."
     },
     {
       "id": "cv-006",
@@ -586,7 +586,7 @@
       "id": "cv-017",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Implement a solution that generates images from text prompts and reference media",
@@ -598,7 +598,7 @@
         {
           "id": "A",
           "text": "Image generations on the retired gpt-image-1 model, attaching the sneaker photo to the prompt string.",
-          "why": "gpt-image-1 was shut down on 23 October 2026. Generations also builds from a text prompt rather than treating a source photo as the edit input the current GPT-image-2.5 edits call accepts."
+          "why": "gpt-image-1 retired on 28 October 2026. Generations also builds from a text prompt rather than treating a source photo as the edit input the current GPT-image-2.5 edits call accepts."
         },
         {
           "id": "B",
@@ -616,13 +616,13 @@
           "why": "An image analyzer extracts structured fields from a photo you already have. It does not compose a new dusk pavement scene from the studio sneaker and a creative prompt."
         }
       ],
-      "concept": "After gpt-image-1 retired on 23 October 2026, image edits with reference media use gpt-image-2.5-sunburst or gpt-image-2.5-flare. Passing the studio photo into edits keeps that product as the starting picture while the prompt drives the new scene. This maps to: Implement a solution that generates images from text prompts and reference media."
+      "concept": "After gpt-image-1 retired on 28 October 2026, image edits with reference media use gpt-image-2.5-sunburst or gpt-image-2.5-flare. Passing the studio photo into edits keeps that product as the starting picture while the prompt drives the new scene. This maps to: Implement a solution that generates images from text prompts and reference media."
     },
     {
       "id": "cv-018",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Implement a solution that generates videos from text prompts and reference media",
@@ -652,7 +652,7 @@
           "why": "Sora 2 create accepts a prompt, optional input_reference as the first frame, and durations such as 12 seconds, then you poll the async job."
         }
       ],
-      "concept": "Sora 2 (sora-2 or sora-2-pro) generates video asynchronously from a prompt; seconds may be 4, 8, or 12; input_reference anchors the first frame to an image whose size matches the output; audio can be included. The feature was in preview on the recheck date. This maps to: Implement a solution that generates videos from text prompts and reference media."
+      "concept": "Sora 2 (sora-2) generates video asynchronously from a prompt; seconds may be 4, 8, or 12; input_reference anchors the first frame to an image whose size matches the output; audio can be included. The feature was in preview on the recheck date. This maps to: Implement a solution that generates videos from text prompts and reference media."
     },
     {
       "id": "cv-019",
@@ -730,7 +730,7 @@
       "id": "cv-021",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Select and apply appropriate generation and editing controls provided by the platform",
@@ -760,7 +760,7 @@
           "why": "This stem is prompt-only generations with no source photo. Count, quality, and background are the documented generations controls; a reference photo belongs on the edits operation instead of replacing those settings."
         }
       ],
-      "concept": "On images create, n is 1–10; GPT-image-2.5-sunburst and gpt-image-2.5-flare add quality xhigh and max; background can be transparent, opaque, or auto, and transparent needs PNG or WebP. No seed parameter is defined. gpt-image-1 was shut down on 23 October 2026. This maps to: Select and apply appropriate generation and editing controls provided by the platform."
+      "concept": "On images create, n is 1–10; GPT-image-2.5-sunburst and gpt-image-2.5-flare add quality xhigh and max; background can be transparent, opaque, or auto, and transparent needs PNG or WebP. No seed parameter is defined. gpt-image-1 retired on 28 October 2026. This maps to: Select and apply appropriate generation and editing controls provided by the platform."
     },
     {
       "id": "cv-022",
@@ -1162,7 +1162,7 @@
       "id": "cv-033",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement computer vision solutions",
       "subsection": "Design and implement image- and video-generation solutions",
       "bullet": "Implement a solution that generates images from text prompts and reference media",
@@ -1179,7 +1179,7 @@
         {
           "id": "B",
           "text": "Image generations on the retired gpt-image-1 model, with the shelf photo pasted into the prompt string.",
-          "why": "gpt-image-1 was shut down on 23 October 2026, and generations invent from text rather than treating a supplied photo as the edit source the GPT-image-2.5 edits call expects."
+          "why": "gpt-image-1 retired on 28 October 2026, and generations invent from text rather than treating a supplied photo as the edit source the GPT-image-2.5 edits call expects."
         },
         {
           "id": "C",
@@ -1192,7 +1192,7 @@
           "why": "An image analyzer extracts structured fields from a photo you already have. It does not compose a new kitchen-counter scene from the shelf photo and a creative prompt."
         }
       ],
-      "concept": "After gpt-image-1 retired on 23 October 2026, reference-based still edits use gpt-image-2.5-sunburst or gpt-image-2.5-flare. Passing the shelf photo into the images edits operation keeps that product as the starting picture while the prompt drives the new scene. This maps to: Implement a solution that generates images from text prompts and reference media."
+      "concept": "After gpt-image-1 retired on 28 October 2026, reference-based still edits use gpt-image-2.5-sunburst or gpt-image-2.5-flare. Passing the shelf photo into the images edits operation keeps that product as the starting picture while the prompt drives the new scene. This maps to: Implement a solution that generates images from text prompts and reference media."
     },
     {
       "id": "cv-034",

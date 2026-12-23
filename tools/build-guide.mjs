@@ -222,7 +222,7 @@ function pageFooter(up = '../') {
   return `<footer class="pagefoot no-print">
   <p>Compiled by <a href="https://www.linkedin.com/in/rahulmahadik" target="_blank" rel="noopener">Rahul Mahadik</a>
      from the official <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103" target="_blank" rel="noopener">Microsoft Learn AI-103 study guide</a>
-     and Azure product documentation. Outline rechecked November 2026 (skills as of 16 April 2026). Product examples rechecked the same day — re-check learn.microsoft.com before you book.</p>
+     and Azure product documentation. Outline rechecked December 2026 (skills as of 16 April 2026). Model names and retirement dates rechecked the same day — re-check learn.microsoft.com before you book.</p>
   <p>Text licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
      Microsoft, Azure and Microsoft Foundry are trademarks of Microsoft Corporation.
      This project is not affiliated with, endorsed by, or sponsored by Microsoft.

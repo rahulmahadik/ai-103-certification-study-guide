@@ -334,7 +334,7 @@
       "id": "gen-010",
       "origin": "original",
       "outlineAsOf": "2026-04-16",
-      "rechecked": "2026-11-14",
+      "rechecked": "2026-12-24",
       "skillArea": "Implement generative AI and agentic solutions",
       "subsection": "Build agents by using Foundry",
       "bullet": "Implement orchestrated multi-agent solutions",
@@ -356,7 +356,7 @@
         {
           "id": "C",
           "text": "The Foundry visual designer, and keep running that designer flow in the portal after 1 December 2026.",
-          "why": "The article says Foundry is retiring workflows on 1 December 2026 and tells you to use Microsoft Agent Framework for new workflows. After that date the visual designer and in-portal execution are not supported. The sequential pattern itself is one you keep by building it in Agent Framework."
+          "why": "The article says Foundry retired visual workflows on 1 December 2026 and tells you to use Microsoft Agent Framework for new workflows. Since that date the visual designer and in-portal execution are not supported. The sequential pattern itself is one you keep by building it in Agent Framework."
         },
         {
           "id": "D",

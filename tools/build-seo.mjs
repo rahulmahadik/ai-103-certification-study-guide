@@ -133,7 +133,7 @@ const CARD = `<!doctype html>
   <h1>AI-103 <em>Study Guide</em></h1>
   <p>Developing AI Apps and Agents on Azure — module notes,<br>a one-page cheat sheet and a glossary.</p>
   <div class="facts">
-    <span><b>120</b> minutes</span>
+    <span><b>100</b> minutes</span>
     <span>Pass <b>700</b>/1000</span>
     <span><b>5</b> skill areas</span>
     <span>Replaces <b>AI-102</b></span>

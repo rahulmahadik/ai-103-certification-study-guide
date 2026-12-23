@@ -22,7 +22,7 @@ changed to make a sentence read more easily.
 | --- | --- |
 | **Exam** | AI-103: Developing AI Apps and Agents on Azure |
 | **Certification** | Microsoft Certified: Azure AI Apps and Agents Developer Associate |
-| **Duration** | 120 minutes |
+| **Duration** | 100 minutes (allow 120 minutes of seat time) |
 | **Passing score** | 700 of 1000 |
 | **Skills measured as of** | 16 April 2026 |
 | **Level** | Intermediate · AI engineer, developer |
@@ -90,7 +90,6 @@ What changed between AI-102 and AI-103:
   model content.
 - *Knowledge mining* folds into *information extraction*.
 - Computer vision now leads with image and video **generation**, not image analysis.
-- The exam runs 120 minutes rather than 100.
 
 If you already hold AI-102: the certification is retired, so it no longer renews. The badge stays
 on your transcript as a record of what you passed, but there is no renewal assessment to keep it
@@ -165,7 +164,7 @@ outline names.
 
 Everything is static HTML. There is no framework and no bundler, and **nothing loads from a CDN** —
 fonts and icons are installed as devDependencies and vendored into `docs/assets/` at build time.
-The guide pages need no runtime JavaScript; the cheat-sheet board page uses a small script only to
+Use Node 22.12 or later, the minimum Puppeteer supports. The guide pages need no runtime JavaScript; the cheat-sheet board page uses a small script only to
 fit the fixed poster to the viewport.
 
 ```bash
@@ -227,8 +226,8 @@ that every candidate agrees to.
 
 ## Accuracy and staleness
 
-Skills outline rechecked **November 2026** (still measured as of **16 April 2026**). Product
-examples in the guide were rechecked the same day against Microsoft Learn. Microsoft changes
+Skills outline rechecked **December 2026** (still measured as of **16 April 2026**). Model
+names and retirement dates were rechecked the same day against Microsoft Learn. Microsoft changes
 certification and product pages without notice. Before you book anything, re-check:
 
 - [Exam AI-103 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103)
